@@ -420,13 +420,10 @@ function buildDepth(field) {
 /* ---------- operator portrait: unmask, then a slow parallax ---------- */
 function buildPortrait() {
   const fig = $('.op-portrait');
-  if (!fig) return;
-  const img = $('img', fig);
-  if (reduce) return;
-  gsap.set(fig, { clipPath: 'inset(100% 0% 0% 0%)' });
+  if (!fig || reduce) return;
+  gsap.set(fig, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.08 });
   ST.create({ trigger: fig, start: 'top 85%', once: true, onEnter: () => {
-    gsap.to(fig, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' });
-    gsap.fromTo(img, { scale: 1.25 }, { scale: 1.08, duration: 1.8, ease: 'expo.out' });
+    gsap.to(fig, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.4, ease: 'expo.inOut' });
   } });
-  gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo(fig, { yPercent: -3 }, { yPercent: 3, ease: 'none', scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: true } });
 }
