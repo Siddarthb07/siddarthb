@@ -432,17 +432,23 @@ html.at-end .fig{ visibility: hidden; }
 }
 .about-copy .ph-ghost{ font-size: clamp(6rem, 12vw, 11rem); }
 
-/* operator portrait */
+/* link-preview fallback: first DOM image, hidden from layout */
+.og-fallback{
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* operator portrait — CSS background so link scrapers don't pick the face */
 .about-grid{ align-items: start; column-gap: 20px; }
 .op-portrait{
   grid-column: 2 / span 3; position: sticky; top: 120px; margin: 0;
   aspect-ratio: 4 / 5; max-width: 280px; width: 100%; justify-self: center;
   overflow: hidden; border: 1px solid var(--line-2); background: #111;
 }
-.op-photo{
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 18%;
-  filter: saturate(.9) contrast(1.04) brightness(.92); transform-origin: 50% 30%;
+.op-portrait::before{
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: #111 url("../images/op-operator.webp?v=3") 50% 18% / cover no-repeat;
+  filter: saturate(.9) contrast(1.04) brightness(.92);
 }
 .op-portrait::after{
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
