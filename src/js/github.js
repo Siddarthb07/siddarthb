@@ -1,12 +1,12 @@
 /* GitHub project registry. source of truth for public repo index + live stats */
 
 export const GH_USER = 'Siddarthb07';
-export const GH_CACHE_KEY = 'sb_gh_repos_v15';
+export const GH_CACHE_KEY = 'sb_gh_repos_v16';
 export const GH_CACHE_TTL = 60 * 60 * 1000;
 
 export const SITE = {
   caseFiles: 5,
-  privateCaseFiles: 2,
+  privateCaseFiles: 1,
   internships: 2,
   liveSims: 2,
   founderMonths: 6
@@ -22,7 +22,7 @@ export const REPO_HIDDEN = new Set([
 ]);
 
 export const REPO_TIERS = {
-  featured: ['Anima', 'bumblebee', 'corvex', 'GodFather', 'Orqis'],
+  featured: ['Anima', 'bumblebee-cec', 'corvex', 'GodFather', 'Orqis'],
   lab: ['Propeller-simulator', 'Drone-Vortex-Ring-Simulation', 'homelab-rpi', 'pi-hole-nas'],
   inflight: ['GeoQuant', 'Drift', 'NeuralVortex', 'text2sql-rag', 'vortex-tracker', 'cursor-llm-council', 'trade_bot', 'FleetControl'],
   founder: ['Athera', 'VidhiSethu'],
@@ -44,16 +44,6 @@ export const REPO_TIERS = {
  * but belong in the complete index (case files).
  */
 export const INDEX_STUBS = [
-  {
-    name: 'bumblebee',
-    html_url: '#case-2',
-    description: 'private repo',
-    pushed_at: null,
-    language: null,
-    fork: false,
-    _stub: true,
-    _tier: 'featured'
-  },
   {
     name: 'GodFather',
     html_url: '#case-4',
@@ -80,6 +70,7 @@ export const INDEX_STUBS = [
 /** Display aliases when the GitHub repo name differs from the brand. */
 export const REPO_DISPLAY = {
   corvex: 'Corvex',
+  'bumblebee-cec': 'BumbleBee',
   bumblebee: 'BumbleBee',
   GodFather: 'GodFather',
   VidhiSethu: 'VidhiSetu',

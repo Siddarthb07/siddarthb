@@ -1,13 +1,3 @@
-﻿/* Self-hosted Operator-Verse fonts - latin only */
-
-@font-face {
-  font-family: 'Bowlby One';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(./taiPGmVuC4y96PFeqp8sqomI_A.woff2) format('woff2');
-}
-
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -29,7 +19,6 @@
   font-display: swap;
   src: url(./inter-700-latin.woff2) format('woff2');
 }
-
 @font-face {
   font-family: 'Bricolage Grotesque';
   font-style: normal;
@@ -51,15 +40,6 @@
   font-display: swap;
   src: url(./bricolage-800-latin.woff2) format('woff2');
 }
-
-@font-face {
-  font-family: 'Bangers';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(./FeVQS0BTqb0h60ACH55Q2A.woff2) format('woff2');
-}
-
 @font-face {
   font-family: 'JetBrains Mono';
   font-style: normal;
@@ -80,12 +60,4 @@
   font-weight: 700;
   font-display: swap;
   src: url(./jetbrains-700-latin.woff2) format('woff2');
-}
-
-@font-face {
-  font-family: 'Special Elite';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(./XLYgIZbkc4JPUL5CVArUVL0ntnAOSA.woff2) format('woff2');
 }

@@ -1,0 +1,263 @@
+/* =========================================================
+   SB-01 - DOSSIER GUIDE MASCOT
+   Travels around the viewport per page via --sb-x / --sb-y /
+   --sb-scale (set from mascot.js) with long eased transitions.
+   ========================================================= */
+.sb01{
+  position: fixed;
+  width: max-content;
+  left: var(--sb-x, 94vw); top: var(--sb-y, 60vh);
+  transform: translateX(var(--sb-tx, -100%));
+  z-index: 94;
+  pointer-events: none;
+  transition:
+    left 1.4s cubic-bezier(.45,.05,.2,1),
+    top 1.4s cubic-bezier(.45,.05,.2,1),
+    transform 1.4s cubic-bezier(.45,.05,.2,1),
+    opacity .4s var(--ease);
+}
+.sb01[data-side="left"]{ --sb-tx: 0%; }
+.sb01[data-side="left"] .sb01-drift{ flex-direction: row-reverse; }
+.sb01.hidden{ opacity: 0; pointer-events: none !important; }
+
+/* inner wrapper - JS drives a slow organic drift on this */
+.sb01-drift{
+  display: flex; align-items: flex-end; gap: 10px;
+  will-change: transform;
+}
+
+.sb01-bot{
+  width: calc(clamp(104px, 9.8vw, 148px) * var(--sb-scale, 1));
+  flex: 0 0 auto;
+  animation: sb01Float 3.6s ease-in-out infinite;
+  transition: width 1.4s cubic-bezier(.45,.05,.2,1);
+}
+.sb01-svg{ width: 100%; height: auto; display: block; filter: drop-shadow(4px 5px 0 rgba(5,5,16,.6)); }
+.s-glow{ animation: sb01Glow 1.6s ease-in-out infinite alternate; }
+@keyframes sb01Glow{ from{ opacity: .1; } to{ opacity: .24; } }
+@keyframes sb01Float{
+  0%, 100%{ transform: translateY(0); }
+  50%     { transform: translateY(-6px); }
+}
+
+/* flame flicker */
+.s-flame { transform-box: fill-box; transform-origin: 50% 0%; animation: sb01Flame .42s ease-in-out infinite alternate; }
+.s-flame2{ transform-box: fill-box; transform-origin: 50% 0%; animation: sb01Flame .3s ease-in-out infinite alternate-reverse; }
+@keyframes sb01Flame{ from{ transform: scaleY(calc(.75 * var(--thrust, 1))); } to{ transform: scaleY(calc(1.12 * var(--thrust, 1))); } }
+
+/* idle blink */
+.s-eye{ transform-box: fill-box; transform-origin: center; animation: sb01Blink 4.4s infinite; }
+@keyframes sb01Blink{
+  0%, 93%, 100%{ transform: scaleY(1); }
+  95.5%, 97.5% { transform: scaleY(.08); }
+}
+
+/* ---- 11 states - unique face + unique gesture per page ----
+   wave(cover) point(origin) inspect(anima) refuse(corvex)
+   think(geoquant) care(health) patch(orqis) excited(lab) scan(timeline)
+   cheer(operator) bow(signal) */
+.s-face, .s-mag, .s-stamp{ display: none; }
+.sb01[data-state="wave"]    .s-face-wink,
+.sb01[data-state="point"]   .s-face-idle,
+.sb01[data-state="inspect"] .s-face-wave,
+.sb01[data-state="refuse"]  .s-face-x,
+.sb01[data-state="think"]   .s-face-think,
+.sb01[data-state="care"]    .s-face-care,
+.sb01[data-state="patch"]   .s-face-focus,
+.sb01[data-state="excited"] .s-face-surprise,
+.sb01[data-state="scan"]    .s-face-look,
+.sb01[data-state="cheer"]   .s-face-happy,
+.sb01[data-state="bow"]     .s-face-closed{ display: block; }
+.sb01[data-state="inspect"] .s-mag{ display: block; }
+.sb01[data-state="bow"]     .s-stamp,
+.sb01[data-state="patch"]   .s-stamp{ display: block; }
+
+/* scan - pupils sweep side to side */
+.s-pupil{ transform-box: fill-box; animation: sb01Scan 3.2s ease-in-out infinite; }
+@keyframes sb01Scan{ 0%,100%{ transform: translateX(0); } 45%,60%{ transform: translateX(4.5px); } }
+/* think - typing dots */
+.s-dot{ animation: sb01Dots 1.2s ease-in-out infinite; }
+.s-dot2{ animation-delay: .2s; }
+.s-dot3{ animation-delay: .4s; }
+@keyframes sb01Dots{ 0%,100%{ opacity: .25; } 40%{ opacity: 1; } }
+
+/* arm gestures - all distinct per state */
+.s-arm{ transform-box: fill-box; transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+.s-arm-l{ transform-origin: 90% 10%; }
+.s-arm-r{ transform-origin: 10% 10%; }
+
+/* wave - one arm up, waving continuously */
+.sb01[data-state="wave"] .s-arm-r{ animation: sb01Wave 1.6s ease-in-out infinite; }
+@keyframes sb01Wave{ 0%,100%{ transform: rotate(-118deg); } 50%{ transform: rotate(-152deg); } }
+
+/* point - arm nearest the content points at it (side-aware) */
+.sb01[data-state="point"]                    .s-arm-l{ transform: rotate(118deg); }
+.sb01[data-side="left"][data-state="point"]  .s-arm-l{ transform: none; }
+.sb01[data-side="left"][data-state="point"]  .s-arm-r{ transform: rotate(-118deg); }
+
+/* inspect - magnifier raised to the eye */
+.sb01[data-state="inspect"] .s-arm-r{ transform: rotate(-135deg); }
+
+/* refuse - arms crossed inward over the body */
+.sb01[data-state="refuse"] .s-arm-l{ transform: rotate(-52deg); }
+.sb01[data-state="refuse"] .s-arm-r{ transform: rotate(52deg); }
+.sb01[data-state="refuse"] .s-tip{ fill: #e0698a; }
+
+/* think - hand up to the chin */
+.sb01[data-state="think"] .s-arm-r{ transform: rotate(-108deg) translateY(-4px); }
+
+/* care - both palms open outward */
+.sb01[data-state="care"] .s-arm-l{ transform: rotate(24deg); }
+.sb01[data-state="care"] .s-arm-r{ transform: rotate(-24deg); }
+
+/* patch - present the VERIFIED stamp (right arm forward / side-aware) */
+.sb01[data-state="patch"] .s-arm-r{ transform: rotate(-95deg) translateY(-6px); }
+.sb01[data-side="left"][data-state="patch"] .s-arm-r{ transform: none; }
+.sb01[data-side="left"][data-state="patch"] .s-arm-l{ transform: rotate(95deg) translateY(-6px); }
+.sb01[data-state="patch"] .s-tip{ fill: #d4b464; }
+.sb01[data-state="patch"] .s-stamp{
+  animation: sb01StampPulse 1.8s ease-in-out infinite;
+}
+@keyframes sb01StampPulse{
+  0%, 100%{ transform: rotate(-8deg) scale(1); }
+  50%     { transform: rotate(-8deg) scale(1.08); }
+}
+
+/* excited - both arms thrown straight up */
+.sb01[data-state="excited"] .s-arm-l{ transform: rotate(166deg); }
+.sb01[data-state="excited"] .s-arm-r{ transform: rotate(-166deg); }
+
+/* scan - one hand shading the brow */
+.sb01[data-state="scan"] .s-arm-r{ transform: rotate(-172deg); }
+
+/* cheer - arms diagonal up, wiggling */
+.sb01[data-state="cheer"] .s-arm-l{ animation: sb01CheerL 1.1s ease-in-out infinite; }
+.sb01[data-state="cheer"] .s-arm-r{ animation: sb01CheerR 1.1s ease-in-out infinite; }
+@keyframes sb01CheerL{ 0%,100%{ transform: rotate(132deg); } 50%{ transform: rotate(148deg); } }
+@keyframes sb01CheerR{ 0%,100%{ transform: rotate(-132deg); } 50%{ transform: rotate(-148deg); } }
+
+/* bow - arms tucked, whole bot tips forward, stamp out */
+.sb01[data-state="bow"] .s-arm-l{ transform: rotate(-14deg); }
+.sb01[data-state="bow"] .s-arm-r{ transform: rotate(14deg); }
+.sb01[data-state="bow"] .sb01-bot{ animation: sb01Bow 3.6s ease-in-out infinite; }
+@keyframes sb01Bow{
+  0%, 100%{ transform: rotate(10deg) translateY(4px); }
+  50%     { transform: rotate(10deg) translateY(-2px); }
+}
+
+/* speech bubble */
+.sb01-bubble{
+  pointer-events: auto;
+  position: relative;
+  max-width: min(330px, 30vw);
+  margin-bottom: 44px;
+  background: var(--paper); color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 5px 5px 0 rgba(5,5,16,.65);
+  border-radius: 10px;
+  padding: 12px 32px 12px 15px;
+  font-family: var(--type);
+  font-size: .92rem; line-height: 1.5;
+  opacity: 0; transform: translateY(8px) scale(.94);
+  transition: opacity .3s var(--ease), transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.sb01-bubble.show{ opacity: 1; transform: none; }
+.sb01-bubble::after{
+  content: "";
+  position: absolute; right: -9px; bottom: 16px;
+  width: 14px; height: 14px;
+  background: var(--paper);
+  border-right: 2.5px solid var(--ink);
+  border-top: 2.5px solid var(--ink);
+  transform: rotate(45deg);
+}
+.sb01[data-side="left"] .sb01-bubble::after{
+  right: auto; left: -9px;
+  border-right: 0; border-top: 0;
+  border-left: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+}
+.sb01-text{ display: inline; white-space: pre-wrap; }
+.sb01-text .caret{ display: inline-block; width: .5em; animation: sb01Caret .7s steps(1) infinite; }
+@keyframes sb01Caret{ 50%{ opacity: 0; } }
+.sb01-more{
+  display: block;
+  margin-top: 8px;
+  width: fit-content;
+  font-family: var(--mono); font-size: .6rem; font-weight: 800; letter-spacing: .14em;
+  color: var(--paper); background: var(--ink);
+  padding: 3px 8px; border-radius: 4px;
+  animation: sb01More 1.2s ease-in-out infinite;
+  cursor: pointer;
+}
+@keyframes sb01More{ 0%,100%{ opacity: 1; } 50%{ opacity: .55; } }
+.sb01-close{
+  position: absolute; top: -1px; right: 2px;
+  background: none; border: 0;
+  font-family: var(--mono); font-size: .95rem; font-weight: 800;
+  color: rgba(5,5,16,.45); cursor: pointer;
+  padding: 2px 5px;
+}
+.sb01-close:hover{ color: var(--red); }
+
+/* quiet mode - bot stays put, small "click me" pill instead of the bubble */
+.sb01-bot{ pointer-events: auto; cursor: pointer; }
+.sb01-hint{
+  pointer-events: auto;
+  align-self: flex-end;
+  margin-bottom: 44px;
+  background: var(--ink); color: var(--yellow);
+  border: 2px solid var(--yellow); border-radius: 6px;
+  font-family: var(--mono); font-size: .58rem; font-weight: 800; letter-spacing: .16em;
+  padding: 6px 10px; cursor: pointer;
+  white-space: nowrap;
+  animation: sb01Hint 1.6s ease-in-out infinite;
+}
+.sb01-hint:hover{ background: var(--yellow); color: var(--ink); }
+@keyframes sb01Hint{ 0%,100%{ opacity: 1; } 50%{ opacity: .6; } }
+
+
+/* =========================================================
+   Editorial skin for SB-01 · same character, dark glass bubble
+   ========================================================= */
+.sb01{ --type: var(--sans); z-index: 95; }
+.sb01-svg{ filter: drop-shadow(0 18px 24px rgba(0,0,0,.55)); }
+.sb01-bubble{
+  background: rgba(22,22,24,.92); color: var(--bone);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid rgba(236,235,229,.16);
+  box-shadow: 0 24px 60px -20px rgba(0,0,0,.8);
+  border-radius: 16px;
+  font-family: var(--sans); font-size: .9rem; line-height: 1.5;
+  max-width: 300px;
+}
+.sb01-bubble::after{ background: rgba(22,22,24,.96); border-color: rgba(236,235,229,.16) !important; border-width: 1px !important; }
+.sb01-more{ background: var(--accent); color: #0b0b0c; border-radius: 999px; font-weight: 700; letter-spacing: .08em; }
+.sb01-close{ color: rgba(236,235,229,.45); }
+.sb01-close:hover{ color: var(--accent); }
+.sb01-hint{
+  background: rgba(22,22,24,.9); color: var(--bone);
+  border: 1px solid rgba(236,235,229,.2); border-radius: 999px;
+  font-weight: 400; letter-spacing: .08em; padding: 8px 14px;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.sb01-hint:hover{ background: var(--accent); color: #0b0b0c; border-color: var(--accent); }
+html.is-loading .sb01{ opacity: 0; }
+@media (max-width: 900px){
+  .sb01{ display: block; left: auto !important; right: 6px; top: auto !important; bottom: 8px; transform: none; }
+  .sb01-bot{ width: 62px !important; }
+  .sb01-bubble{ max-width: min(260px, 68vw); margin-bottom: 18px; font-size: .84rem; }
+  .sb01-hint{ display: none; }
+}
+
+/* living mascot: life.js owns position */
+.sb01.alive{ transition: opacity .4s var(--ease); transform: none !important; }
+.sb01.alive .sb01-bot{ transition: none; }
+.sb01.alive .sb01-svg{ transition: transform .2s linear; transform-origin: 50% 60%; }
+.sb01-bot{ position: relative; }
+.sb01.sleep .sb01-bot::after{
+  content: "z z"; position: absolute; right: -6px; top: -14px;
+  font: 600 .8rem var(--mono); color: var(--mint); letter-spacing: .2em;
+  animation: zz 2.4s ease-in-out infinite;
+}
+@keyframes zz{ 0%{ opacity: 0; transform: translateY(6px); } 40%{ opacity: 1; } 100%{ opacity: 0; transform: translateY(-14px); } }

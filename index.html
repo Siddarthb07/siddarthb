@@ -1,29 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" data-page="0">
+<html lang="en" class="is-loading">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siddarth Boggarapu · Issue #001 / Operator-Verse</title>
-  <meta name="description" content="Siddarth Boggarapu · systems that verify, cite, and refuse under uncertainty: LLM instrumentation, grounded QA, multi-host security correlation, paper trading research, agent ops, and physical simulation." />
+  <title>Siddarth Boggarapu · Engineer. Researcher. Builder.</title>
+  <meta name="description" content="Siddarth Boggarapu — Bangalore. Independent builder and researcher across machine learning, systems engineering, security, and physical simulation. Build → Understand → Test → Improve." />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.github.com" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a2e'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='%23ffd60a' font-family='monospace' font-weight='800'>SB</text></svg>" />
-
-  <!-- Self-hosted webfonts (same faces as before) · preload critical latin files to prevent CLS -->
-  <link rel="preload" as="font" type="font/woff2" href="src/fonts/taiPGmVuC4y96PFeqp8sqomI_A.woff2" crossorigin>
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0b0c'/><circle cx='72' cy='30' r='9' fill='%23ff4f1a'/><text x='14' y='78' font-size='44' fill='%23ecebe5' font-family='sans-serif' font-weight='800'>SB</text></svg>" />
+  <link rel="preload" as="font" type="font/woff2" href="src/fonts/bricolage-700-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="src/fonts/inter-400-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="src/fonts/bricolage-800-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="src/fonts/FeVQS0BTqb0h60ACH55Q2A.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="src/fonts/jetbrains-400-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="src/fonts/fonts.css?v=sb01-3" />
-  <!-- Tiny critical paint so FCP isn't gated solely on the full comic stylesheet -->
-  <style>
-    html,body{margin:0;background:#0b0b30;color:#f3ede0}
-    .loader{position:fixed;inset:0;z-index:1000;background:#0b0b30;display:grid;place-items:center}
-    .loader.gone{opacity:0;pointer-events:none}
-  </style>
-  <link rel="stylesheet" href="src/styles/main.css?v=sb01-80" />
-  <link rel="stylesheet" href="src/styles/print.css" media="print" />
-
+  <link rel="stylesheet" href="src/fonts/fonts.css" />
+  <link rel="stylesheet" href="src/styles/dash.css?v=3" />
+  <link rel="stylesheet" href="src/styles/site.css?v=9" />
+  <link rel="stylesheet" href="src/styles/mascot.css?v=4" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,1141 +22,644 @@
     "name": "Siddarth Boggarapu",
     "url": "https://siddarthb07.github.io/siddarthb/",
     "email": "siddarthb078@gmail.com",
-    "sameAs": [
-      "https://github.com/Siddarthb07",
-      "https://www.linkedin.com/in/siddarth-boggarapu-12411339b/"
-    ],
-    "description": "Student builder of systems that verify, cite, and refuse under uncertainty, across security correlation, grounded QA, LLM instrumentation, paper trading research, agent ops, and physical simulation.",
-    "knowsAbout": ["machine learning", "campaign correlation", "grounded QA", "citation audit", "paper trading research", "agent ops", "reduced-order fluid simulation", "legal tech"],
-    "subjectOf": [
-      { "@type": "SoftwareSourceCode", "name": "Anima", "codeRepository": "https://github.com/Siddarthb07/Anima", "programmingLanguage": "Python" },
-      { "@type": "SoftwareSourceCode", "name": "BumbleBee", "programmingLanguage": "Python" },
-      { "@type": "SoftwareSourceCode", "name": "Corvex", "codeRepository": "https://github.com/Siddarthb07/corvex", "programmingLanguage": "Python" },
-      { "@type": "SoftwareSourceCode", "name": "GodFather", "programmingLanguage": "Python" },
-      { "@type": "SoftwareSourceCode", "name": "Orqis", "codeRepository": "https://github.com/VoidRaghav/Orqis-Auto-Agent-DevOps", "programmingLanguage": "Python" }
-    ]
+    "sameAs": ["https://github.com/Siddarthb07", "https://www.linkedin.com/in/siddarth-boggarapu-12411339b/"],
+    "description": "Bangalore-based independent builder and researcher interested in computer science, engineering, and the behaviour of complex systems.",
+    "knowsAbout": ["machine learning", "campaign correlation", "grounded QA", "citation audit", "paper trading research", "agent ops", "reduced-order fluid simulation", "legal tech"]
   }
   </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <a class="skip-link" href="#comic">Skip to dossier</a>
-
-  <!-- =========================================================
-       SVG FILTERS · duotone halftone for image panels
-       ========================================================= -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <filter id="comic-cyan-mag" x="0" y="0" width="100%" height="100%">
-        <feColorMatrix type="matrix" values="
-          1 0 0 0 0
-          0 0.6 0 0 0
-          0.4 0 1 0 0
-          0 0 0 1 0"/>
-        <feComponentTransfer>
-          <feFuncR type="gamma" exponent="0.85"/>
-          <feFuncG type="gamma" exponent="1.1"/>
-          <feFuncB type="gamma" exponent="0.9"/>
-        </feComponentTransfer>
-      </filter>
-      <filter id="comic-mag-yel">
-        <feColorMatrix type="matrix" values="
-          1 0.4 0 0 0
-          0.5 0.9 0 0 0
-          0 0 0.4 0 0
-          0 0 0 1 0"/>
-      </filter>
-      <filter id="comic-cyan-yel">
-        <feColorMatrix type="matrix" values="
-          0.2 0 0.6 0 0
-          0.7 1 0 0 0
-          0 0 1 0 0
-          0 0 0 1 0"/>
-      </filter>
-      <filter id="comic-red-yel">
-        <feColorMatrix type="matrix" values="
-          1.1 0.5 0 0 0
-          0.3 0.8 0 0 0
-          0 0 0.2 0 0
-          0 0 0 1 0"/>
-      </filter>
-      <pattern id="halftoneDots" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
-        <circle cx="2" cy="2" r="1" fill="#050510"/>
-      </pattern>
-    </defs>
-  </svg>
-
-  <!-- =========================================================
-       CUSTOM CURSOR · SVG comic crosshair
-       ========================================================= -->
-  <div id="cursor" aria-hidden="true">
-    <div class="cur-inner">
-      <svg class="cur-svg" viewBox="-20 -20 40 40" width="24" height="24" overflow="visible">
-        <g class="cur-arms" stroke-linecap="round" fill="none">
-          <line x1="-14" y1="0" x2="-5" y2="0"/>
-          <line x1="5"   y1="0" x2="14" y2="0"/>
-          <line x1="0" y1="-14" x2="0" y2="-5"/>
-          <line x1="0" y1="5"   x2="0" y2="14"/>
-        </g>
-        <circle class="cur-dot" cx="0" cy="0" r="2.2"/>
-      </svg>
-    </div>
-    <span class="cur-label" id="curLabel"></span>
-  </div>
-
-  <!-- =========================================================
-       BOOT
-       ========================================================= -->
-  <div id="loader" class="loader" aria-hidden="true">
-    <div class="boot-burst">
-      <div class="boot-issue">ISSUE · 001 · 2026</div>
-      <h1 class="boot-title">
-        <span class="bt-1">OPENING</span>
-        <span class="bt-2">DOSSIER</span>
-      </h1>
-      <pre class="boot-log" id="bootLog">> printing cover...........<span class="ok">ok</span>
-> mixing inks · CMYK......<span class="ok">ok</span>
-> stamping halftone.......<span class="ok">ok</span>
-> binding 11 pages........<span class="ok">ok</span>
-> syncing GitHub index....<span class="ok">live</span>
-> mounting widgets........<span class="ok">04</span>
-<span class="ok">[ ready ]</span> Issue 001 · scroll to read</pre>
-      <div class="boot-bar"><i></i></div>
-      <div class="boot-foot">
-        <span>OPERATOR · SB</span>
-        <span id="bootRdy">PRINTING</span>
-      </div>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="boot">
+      <div class="boot-issue">SIDDARTH BOGGARAPU · 2026</div>
+      <h1 class="boot-title"><span>Loading</span><span class="boot-em">Site</span></h1>
+      <pre class="boot-log" id="bootLog"></pre>
+      <div class="boot-bar"><i id="bootBar"></i></div>
+      <div class="boot-foot"><span>SB · BANGALORE</span><span id="bootRdy">MOUNTING</span></div>
     </div>
   </div>
 
-  <!-- =========================================================
-       TOP HUD
-       ========================================================= -->
-  <header class="hud">
-    <a href="#cover" class="brand" data-jump="0" data-cur="restart">
-      <span class="b-mark">SB</span>
-      <span class="b-issue">ISSUE&nbsp;001</span>
-      <span class="b-meta">OPERATOR DOSSIER · 2026</span>
-    </a>
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
+  <div class="field-veil" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
 
-    <div class="page-tag">
-      <span class="pt-num" id="hudNum">01</span>
-      <span class="pt-sep">/</span>
-      <span class="pt-tot">11</span>
-      <span class="pt-name" id="hudName">COVER</span>
-    </div>
+  <!-- figure caption for the particle illustration of the current section -->
+  <p class="fig" id="fig" aria-hidden="true"><b id="figNum">Fig. 00</b><span id="figText">Vortex ring — the failure that started it.</span></p>
 
-    <div class="hud-tools">
-      <a href="assets/Siddarth_Boggarapu_Resume.pdf?v=9" target="_blank" rel="noopener noreferrer" class="hud-btn hud-btn-cv" data-cur="resume">CV ↓</a>
-      <a href="https://www.linkedin.com/in/siddarth-boggarapu-12411339b/" target="_blank" rel="noopener noreferrer" class="hud-btn" data-cur="linkedin">IN ↗</a>
-      <a href="https://github.com/Siddarthb07" target="_blank" rel="noopener noreferrer" class="hud-btn" data-cur="github">GH ↗</a>
+  <header class="nav" id="nav">
+    <a class="nav-mark" href="#top">SB<sup>©</sup></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#origin">Path in</a>
+      <a href="#lab">Lab</a>
+      <a href="#work">Work</a>
+      <a href="#path">Timeline</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="nav-meta">
+      <span class="nav-clock">BLR <b id="clock">--:--</b></span>
+      <a class="nav-cta" href="#contact">Contact</a>
     </div>
   </header>
 
-  <!-- right edge dot rail -->
-  <nav class="rail" aria-label="Pages">
-    <a href="#cover"     data-jump="0" class="r-tick on"  data-num="01" data-name="COVER" aria-label="Page 01 Cover"><span></span></a>
-    <a href="#origin"    data-jump="1" class="r-tick"     data-num="02" data-name="ORIGIN" aria-label="Page 02 Origin"><span></span></a>
-    <a href="#lab"       data-jump="2" class="r-tick"     data-num="03" data-name="LAB" aria-label="Page 03 Lab"><span></span></a>
-    <a href="#case-1"    data-jump="3" class="r-tick"     data-num="04" data-name="ANIMA" aria-label="Page 04 Anima"><span></span></a>
-    <a href="#case-2"    data-jump="4" class="r-tick"     data-num="05" data-name="BUMBLEBEE" aria-label="Page 05 BumbleBee"><span></span></a>
-    <a href="#case-3"    data-jump="5" class="r-tick"     data-num="06" data-name="CORVEX" aria-label="Page 06 Corvex"><span></span></a>
-    <a href="#case-4"    data-jump="6" class="r-tick"     data-num="07" data-name="GODFATHER" aria-label="Page 07 GodFather"><span></span></a>
-    <a href="#case-5"    data-jump="7" class="r-tick"     data-num="08" data-name="ORQIS" aria-label="Page 08 Orqis"><span></span></a>
-    <a href="#timeline"  data-jump="8" class="r-tick"     data-num="09" data-name="TIMELINE" aria-label="Page 09 Timeline"><span></span></a>
-    <a href="#operator"  data-jump="9" class="r-tick"     data-num="10" data-name="OPERATOR" aria-label="Page 10 Operator"><span></span></a>
-    <a href="#signal"    data-jump="10" class="r-tick"    data-num="11" data-name="SIGNAL" aria-label="Page 11 Signal"><span></span></a>
-  </nav>
+  <main id="main">
 
-  <!-- =========================================================
-       PAGES
-       ========================================================= -->
-  <main id="comic">
-
-    <!-- ════════ 01 · COVER ════════ -->
-    <section class="page cover" id="cover" data-page="0" data-name="COVER">
-      <div class="page-bg-halftone"></div>
-
-      <div class="cover-burst" aria-hidden="true">
-        <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <radialGradient id="rg1" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#38c4e0" stop-opacity=".34"/>
-              <stop offset="55%" stop-color="#d64a72" stop-opacity=".14"/>
-              <stop offset="100%" stop-color="#0a0a2e" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <circle cx="400" cy="400" r="400" fill="url(#rg1)"/>
-          <g stroke="#38c4e0" stroke-width="3" opacity=".26">
-            <line x1="400" y1="0" x2="400" y2="800"/>
-            <line x1="0" y1="400" x2="800" y2="400"/>
-            <line x1="80" y1="80" x2="720" y2="720"/>
-            <line x1="720" y1="80" x2="80" y2="720"/>
-          </g>
-        </svg>
-      </div>
-
-      <div class="cover-issue">
-        <span class="ci-bang">ISSUE 001</span>
-        <span class="ci-meta">CLASSIFIED · OPERATOR DOSSIER · 2026</span>
-      </div>
-
-      <h1 class="cover-name chromatic">
-        <span class="cn-line">SIDDARTH</span>
-        <span class="cn-line cn-yel">BOGGARAPU</span>
-      </h1>
-
-      <p class="cover-tag">
-        <span>APPLIED ML</span><i>·</i><span>SYSTEMS</span><i>·</i><span>PHYSICAL SIM</span>
-      </p>
-
-      <p class="cover-deck">
-        I build systems that <strong>look inside</strong> before they act: <strong>LLM instrumentation</strong>, <strong>grounded QA that can refuse</strong>, <strong>multi-host security correlation</strong>, <strong>paper trading research</strong>, and <strong>physics simulation</strong>. The thread is the same — catch instability early, explain it, and know when not to ship an answer.
-      </p>
-
-      <p class="cover-proof">
-        Top proof · <a href="#case-1" data-jump="3" data-cur="anima">Anima</a> · <a href="#case-2" data-jump="4" data-cur="bumblebee">BumbleBee</a> · <a href="#case-3" data-jump="5" data-cur="corvex">Corvex</a> · <a href="#lab" data-jump="2" data-cur="lab">live sims</a> · <a href="assets/Siddarth_Boggarapu_Resume.pdf?v=9" target="_blank" rel="noopener noreferrer" data-cur="resume">resume ↓</a>
-      </p>
-
-      <div class="cover-quote">
-        <span class="cq-mark">"</span>
-        I build the part that <em>catches it</em> before it <em>breaks</em> — and refuses when the evidence is thin.
-        <span class="cq-mark cq-end">"</span>
-      </div>
-
-      <div class="cover-foot">
-        <span class="cf-pages" id="coverMeta">05 CASE FILES (2 PRIVATE) · 02 LIVE SIMS · OPEN REPOS</span>
-        <div class="cf-ctas">
-          <a href="#origin" class="cf-cta" data-jump="1" data-cur="open">
-            <span>OPEN THE DOSSIER ↓</span>
-          </a>
-          <a href="#lab" class="cf-cta cf-cta-alt" data-jump="2" data-cur="open">
-            <span>TRY THE LIVE SIMS →</span>
-          </a>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top" data-fig="00" data-figtext="Vortex ring — the failure that started it.">
+     <div class="hero-stage">
+      <div class="hero-fade">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-hero><span class="pip"></span>Siddarth Boggarapu · Bangalore, India</p>
+          <h1 class="hero-title" data-hero-lines>I build systems to understand what happens when things <em>break</em>.</h1>
+          <p class="hero-sub" data-hero>From aircraft simulations and hardware to machine learning, security, and autonomous systems. I build, test, and study systems that operate under real constraints.</p>
+          <p class="hero-sub hero-sub-2" data-hero>I am interested in what happens beneath the output: how systems make decisions, where they fail, and how we can make them more reliable.</p>
+          <div class="actions" data-hero>
+            <a class="btn btn-solid" href="#work">Explore my work</a>
+            <a class="btn" href="#lab">Research &amp; experiments</a>
+            <a class="btn btn-ghost" href="assets/Siddarth_Boggarapu_Resume.pdf?v=9" target="_blank" rel="noopener noreferrer">Resume ↓</a>
+          </div>
         </div>
       </div>
-
+      <div class="wrap hero-foot" data-hero>
+        <span class="meta" id="coverMeta">Independent research · Engineering · Applied AI · Physical systems</span>
+        <span class="meta">Fall 2027</span>
+        <a class="meta scroll-cue" href="#origin">Scroll <i></i></a>
+      </div>
+      </div>
+     </div>
     </section>
 
-    <!-- ════════ 02 · ORIGIN · manifesto in narration panels ════════ -->
-    <section class="page origin" id="origin" data-page="1" data-name="ORIGIN">
-      <div class="page-bg-halftone"></div>
+    <!-- ================= ORIGIN ================= -->
+    <section class="section" id="origin" data-fig="01" data-figtext="Four rotors, four wakes. Descend too fast and a rotor drops into its own downwash.">
+      <div class="wrap">
+        <header class="head">
+          <span class="num">01</span>
+          <h2 data-lines>How I got here</h2>
+          <p class="meta">hardware → software → simulation → intelligence</p>
+        </header>
 
-      <header class="page-head">
-        <div class="ph-num">PAGE / 02</div>
-        <h2 class="ph-title chromatic">ORIGIN <em>STORY</em></h2>
-        <div class="ph-sub">hardware → software → simulation → models</div>
-      </header>
+        <p class="thesis" data-scrub>How do you understand a system well enough to know when it is working, when it is failing, and when it should stop?</p>
 
-      <div class="origin-grid">
-        <div class="panel narr panel-yel">
-          <span class="narr-tag">/01 · HARDWARE</span>
-          <p>
-            It started with <em>drones I build and fly</em>: homemade F450 and F550 frames, built up from motors, ESCs, flight controller, radio. Descend too fast and a rotor drops into its own downwash: <em>vortex ring state</em>. The aircraft could show me the failure. It couldn't explain it.
-          </p>
-        </div>
+        <ol class="steps">
+          <li data-reveal>
+            <span class="num">/01</span><h3>Hardware</h3>
+            <p>It started with drones. I built multirotors from individual components, learned to tune flight controllers, burned through ESCs, crashed aircraft, and rebuilt them. Eventually, I ran into a problem I couldn't solve by trial and error: <em>vortex ring state</em>. The aircraft could demonstrate the failure, but I wanted to understand the physics behind it.</p>
+          </li>
+          <li data-reveal>
+            <span class="num">/02</span><h3>Software</h3>
+            <p>I started building the tools I needed. Telemetry systems, logging pipelines, tuning utilities, and small embedded projects. Software became a way to interrogate physical systems rather than simply operate them.</p>
+          </li>
+          <li data-reveal>
+            <span class="num">/03</span><h3>Simulation</h3>
+            <p>I moved from observing failures to modelling them. I built reduced-order vortex-ring simulations and blade-element propeller models to explore behaviour across operating conditions that would be difficult or unsafe to reproduce through flight testing. <a class="inline" href="#lab">Try the experiments →</a></p>
+          </li>
+          <li data-reveal>
+            <span class="num">/04</span><h3>Intelligence</h3>
+            <p>The same curiosity eventually led me to machine learning. I began investigating what happens inside models rather than treating their outputs as black boxes. That developed into projects spanning interpretability, grounded question answering, security correlation, clinical risk, and autonomous engineering workflows.</p>
+          </li>
+        </ol>
 
-        <div class="panel narr panel-cyan">
-          <span class="narr-tag">/02 · SOFTWARE</span>
-          <p>
-            So I wrote code to ask the hardware better questions: <em>telemetry logging, tuning tools</em>, scripts that turned every flight into data I could interrogate. Software became the instrument layer between what the machine did and what I actually understood about it.
-          </p>
-        </div>
+        <p class="origin-close" data-reveal>The domains are different. The underlying question is similar: how do you understand a system well enough to know when it is working, when it is failing, and when it should stop?</p>
 
-        <div class="panel narr panel-mag">
-          <span class="narr-tag">/03 · SIMULATION</span>
-          <p>
-            The logs said <em>what</em> happened, never <em>why</em>. For that I had to build the physics myself (a reduced-order vortex-ring model, a BEMT-style propeller model) and walk the whole flight envelope on a screen, including the corners too dangerous to fly. Simulation is how I push a system to failure without breaking it.
-          </p>
-          <a class="narr-jump" href="#lab" data-jump="2" data-cur="open">▶ run them live · next page</a>
-          <div class="sfx sfx-origin">VERIFY!</div>
-        </div>
-
-        <div class="panel narr panel-ink">
-          <span class="narr-tag">/04 · THE PATTERN</span>
-          <p>
-            <em>Anima</em> aims that same instinct at language models: <strong>forward hooks into the internals</strong>, probe heads reading valence, arousal, and uncertainty from the activations — not from the finished sentence. That pattern repeats across the dossier: <strong>Corvex</strong> stitches weak host alerts into one campaign before quarantine, <strong>BumbleBee</strong> cites or refuses on coverage, <strong>GodFather</strong> lets Risk cut size but never raise it, <strong>Orqis</strong> opens a reviewable patch instead of silent-pushing. Hardware → software → simulation → models → ops. The question never changed: can you see instability building <em>before the system commits</em>.
-          </p>
-        </div>
-
-        <div class="panel principles panel-paper">
-          <span class="narr-tag">PRINCIPLES · 03</span>
-          <ol>
-            <li><b>Look inside, not just at the output.</b> Hooks, probes, and sealed evals beat trusting the last token.</li>
-            <li><b>Simulate when reality costs.</b> Reduced-order sims, BEMT-style models, and walk-forward tests expose failure modes you cannot afford live.</li>
-            <li><b>Refusal is a feature.</b> A calibrated "I don't know" is safer than a confident hallucination.</li>
-          </ol>
-          <p class="pr-quote">"I build systems that operate under uncertainty — measurable, explainable, and grounded in real constraints — across interpretability, security, finance, legal research, and physical simulation."</p>
-        </div>
+        <ul class="principles">
+          <li data-reveal><span>01</span><b>Understand the mechanism</b><p>An output tells you what happened. Understanding the mechanism tells you why.</p></li>
+          <li data-reveal><span>02</span><b>Measure, don't assume</b><p>Benchmarks, controlled experiments, sealed evaluations, and reproducible results matter more than impressive demonstrations.</p></li>
+          <li data-reveal><span>03</span><b>Failure is useful information</b><p>A system that knows its limitations is more interesting than one that merely produces convincing outputs.</p></li>
+          <li data-reveal><span>04</span><b>Build the entire system</b><p>I enjoy working across the stack: from low-level implementation and mathematical models to interfaces, infrastructure, and evaluation.</p></li>
+        </ul>
       </div>
     </section>
 
-    <!-- ════════ 03 · THE LAB · sim experiments ════════ -->
-    <section class="page lab" id="lab" data-page="2" data-name="THE LAB" data-acc="cyan">
-      <div class="page-bg-halftone"></div>
-
-      <header class="page-head">
-        <div class="ph-num">PAGE / 03</div>
-        <h2 class="ph-title chromatic">THE <em>LAB</em></h2>
-        <div class="ph-sub">PHYSICS · REDUCED-ORDER SIMS · SELF-DRIVEN · demo curves here, real solvers in the repos · drag ↓</div>
-      </header>
-
-      <div class="lab-grid">
-        <article class="panel lab-piece panel-paper">
-          <figure class="panel-img-inline" data-img-fx="comic-cyan-yel">
-            <img src="src/images/proj-propeller.webp?v=5" alt="Propeller BEMT-style simulator exhibit plate" loading="lazy" decoding="async" width="960" height="640" />
-            <div class="img-halftone"></div>
-          </figure>
-          <div class="lp-body">
-            <span class="lp-tag">EXPERIMENT 01 · BEMT-STYLE MODEL</span>
-            <h3 class="lp-name">Propeller Simulator</h3>
-            <p>Illustrative demo of the thrust / efficiency / power surface. The <strong>BEMT-style solver</strong> (simplified; RPM × pitch × blade count, CSV sweeps) lives in the repo. The readout below is a demo curve, not thrust-stand data.</p>
+    <!-- ================= LAB ================= -->
+    <section class="section lab" id="lab" data-fig="02" data-figtext="A propeller's slipstream: helical wake, widening downstream.">
+      <div class="wrap">
+        <header class="head">
+          <span class="num">02</span>
+          <h2 data-lines>The lab</h2>
+          <p class="meta">Interactive experiments · full implementations in the repos</p>
+        </header>
+        <p class="work-lede" data-reveal>Some problems are easier to understand when you can interact with them. These experiments are simplified interfaces to the engineering work behind them. The repositories contain the implementations, models, and underlying methodology.</p>
+        <div class="lab-grid">
+          <article class="exp" data-reveal>
+            <p class="case-meta"><span>Experiment 01</span><span>BEMT-style model</span></p>
+            <h3>Propeller simulation</h3>
+            <p class="exp-line">Explore how rotational speed, blade pitch, and blade count affect a propeller model. Built around a blade-element momentum theory approach.</p>
             <div class="rig">
               <svg class="rig-chart" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0,110 L320,110" stroke="rgba(5,5,16,.15)"/>
-                <path id="thrustCurve" d="" stroke="var(--ink)" stroke-width="2" fill="none"/>
-                <line id="rpmCursor" x1="0" y1="0" x2="0" y2="120" stroke="var(--magenta)" stroke-width="1.4"/>
-                <circle id="rpmPoint" cx="0" cy="0" r="6" fill="var(--magenta)" stroke="var(--ink)" stroke-width="2"/>
+                <path d="M0,110 L320,110" stroke="rgba(236,235,229,.15)"/>
+                <path id="thrustCurve" d="" stroke="var(--bone)" stroke-width="2" fill="none"/>
+                <line id="rpmCursor" x1="0" y1="0" x2="0" y2="120" stroke="var(--accent)" stroke-width="1.4"/>
+                <circle id="rpmPoint" cx="0" cy="0" r="5" fill="var(--accent)"/>
               </svg>
               <div class="rig-row">
                 <label for="rpmRange">RPM <b id="rpmVal">4400</b></label>
                 <input id="rpmRange" type="range" min="1500" max="8500" value="4400" step="50" aria-valuemin="1500" aria-valuemax="8500" aria-valuenow="4400" aria-label="Propeller RPM" />
               </div>
               <div class="rig-readout">
-                <div><span>THRUST</span><b id="thrustVal">18.4</b><i>N</i></div>
+                <div><span>Thrust</span><b id="thrustVal">18.4</b><i>N</i></div>
                 <div><span>η</span><b id="effVal">0.71</b></div>
-                <div><span>POWER</span><b id="pwrVal">112</b><i>W</i></div>
+                <div><span>Power</span><b id="pwrVal">112</b><i>W</i></div>
               </div>
             </div>
-            <a class="lp-link" href="https://github.com/Siddarthb07/Propeller-simulator" target="_blank" rel="noopener noreferrer" data-cur="repo">github.com/Propeller-simulator ↗</a>
-            <p class="case-proof">ILLUSTRATIVE READOUT · NOT THRUST-STAND DATA</p>
-            <p class="case-proof">BEMT-STYLE MODEL · GUI + CLI · CSV sweeps</p>
-            <p class="case-proof">MIT · <code>python main.py</code></p>
-          </div>
-        </article>
-
-        <article class="panel lab-piece panel-paper">
-          <figure class="panel-img-inline" data-img-fx="comic-cyan-mag">
-            <img src="src/images/proj-vortex.webp?v=5" alt="Vortex-ring reduced-order simulator exhibit plate" loading="lazy" decoding="async" width="960" height="640" />
-            <div class="img-halftone"></div>
-          </figure>
-          <div class="lp-body">
-            <span class="lp-tag">EXPERIMENT 02 · VRS</span>
-            <h3 class="lp-name">Drone VRS</h3>
-            <p>Illustrative Vortex Ring State envelope — the failure mode that taught me to simulate before I fly. Drag into the unstable zone; the <strong>reduced-order simulator</strong> (Helmholtz / Kelvin Γ, not CFD) is in the repo.</p>
+            
+            <div class="exp-foot">
+              <a class="inline" href="https://github.com/Siddarthb07/Propeller-simulator" target="_blank" rel="noopener noreferrer">Propeller-simulator ↗</a>
+              <details class="more"><summary>Technical notes</summary><div class="more-body"><p>Illustrative demo of the thrust / efficiency / power surface. The <strong>BEMT-style solver</strong> (simplified; RPM × pitch × blade count, CSV sweeps) lives in the repo. The readout below is a demo curve, not thrust-stand data.</p><p class="proof">Illustrative readout · not thrust-stand data · BEMT-style model · GUI + CLI · CSV sweeps · MIT · <code>python main.py</code></p></div></details>
+            </div>
+          </article>
+          <article class="exp" data-reveal>
+            <p class="case-meta"><span>Experiment 02</span><span>Vortex ring state</span></p>
+            <h3>Vortex ring state</h3>
+            <p class="exp-line">Explore the unstable aerodynamic regime that first got me interested in simulation. A reduced-order model of vortex-ring behaviour — not a CFD solver or flight-data reconstruction.</p>
             <div class="rig">
               <svg class="rig-chart vrs" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0,110 L320,110" stroke="rgba(5,5,16,.15)"/>
-                <path id="vrsField" d="" stroke="var(--red)" stroke-width="1.6" fill="rgba(232,54,104,.15)"/>
-                <line id="vdLine" x1="0" y1="0" x2="0" y2="120" stroke="var(--cyan)" stroke-width="1.4" stroke-dasharray="4 4"/>
-                <circle id="vrsPoint" cx="160" cy="60" r="6" fill="var(--cyan)" stroke="var(--ink)" stroke-width="2"/>
+                <path d="M0,110 L320,110" stroke="rgba(236,235,229,.15)"/>
+                <path id="vrsField" d="" stroke="var(--accent)" stroke-width="1.6" fill="rgba(255,79,26,.14)"/>
+                <line id="vdLine" x1="0" y1="0" x2="0" y2="120" stroke="var(--bone)" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <circle id="vrsPoint" cx="160" cy="60" r="5" fill="var(--bone)"/>
               </svg>
               <div class="rig-row">
-                <label for="vdRange">DESCENT <b id="vdVal">6.2</b><i>m/s</i></label>
+                <label for="vdRange">Descent <b id="vdVal">6.2</b><i>m/s</i></label>
                 <input id="vdRange" type="range" min="0" max="12" value="6.2" step="0.1" aria-valuemin="0" aria-valuemax="12" aria-valuenow="6.2" aria-label="Descent rate meters per second" />
               </div>
               <div class="rig-readout">
-                <div><span>REGIME</span><b id="vrsRegime">UNSTABLE</b></div>
-                <div><span>RECOVERY</span><b id="vrsRec">↗ +6 m/s lat</b></div>
-                <div><span>RISK</span><b id="vrsRisk">HIGH</b></div>
+                <div><span>Regime</span><b id="vrsRegime">UNSTABLE</b></div>
+                <div><span>Recovery</span><b id="vrsRec">↗ +6 m/s lat</b></div>
+                <div><span>Risk</span><b id="vrsRisk">HIGH</b></div>
               </div>
             </div>
-            <a class="lp-link" href="https://github.com/Siddarthb07/Drone-Vortex-Ring-Simulation" target="_blank" rel="noopener noreferrer" data-cur="repo">github.com/Drone-Vortex-Ring-Simulation ↗</a>
-            <p class="case-proof">ILLUSTRATIVE READOUT · NOT FLIGHT DATA</p>
-            <p class="case-proof">REDUCED-ORDER · NOT CFD · Helmholtz · Kelvin Γ · viscous decay</p>
-            <p class="case-proof">MIT · <code>python vortex_rings_simulation.py</code></p>
-          </div>
-        </article>
-
-        <article class="panel lab-hw panel-ink">
-          <div class="ev-head"><span>FIELD WORK</span><b>HARDWARE · BUILT &amp; FLOWN</b></div>
-          <p class="hw-intro">These sims exist because the aircraft demanded them. Homemade F450 / F550 builds taught the failure modes; the solvers let me walk the envelope without breaking hardware. <strong>Sim and flight are one project told from two ends.</strong></p>
-          <div class="hw-grid">
-            <div class="hw-cell">
-              <span class="hw-tag">MULTIROTOR</span>
-              <p>Homemade F450 quad + F550 hex builds, frame up: motors, ESCs, flight controller, radio. PID tuning, propeller selection informed by the BEMT-style model, telemetry logging per flight.</p>
+            
+            <div class="exp-foot">
+              <a class="inline" href="https://github.com/Siddarthb07/Drone-Vortex-Ring-Simulation" target="_blank" rel="noopener noreferrer">Drone-Vortex-Ring-Simulation ↗</a>
+              <details class="more"><summary>Technical notes</summary><div class="more-body"><p>Illustrative Vortex Ring State envelope. Drag into the unstable zone; the <strong>reduced-order simulator</strong> (Helmholtz / Kelvin Γ, not CFD) is in the repo.</p><p class="proof">Illustrative readout · not flight data · reduced-order · not CFD · Helmholtz · Kelvin Γ · viscous decay · MIT · <code>python vortex_rings_simulation.py</code></p></div></details>
             </div>
-            <div class="hw-cell">
-              <span class="hw-tag">GROUND + HOME</span>
-              <p>Rovers, an automated plant-watering system, and home automation on ESP8266-class microcontrollers.</p>
-            </div>
-            <div class="hw-cell">
-              <span class="hw-tag">HOMELAB</span>
-              <p>Raspberry Pi NAS with sanitized configs, media + monitoring stack, and distributed-computing experiments.</p>
-            </div>
-          </div>
-          <p class="ev-note">Build dossiers (BOMs, flight logs, safety notes) are kept in a private build-log repo.</p>
-        </article>
-
-        <div class="sfx sfx-lab">SIMULATE!</div>
+          </article>
+        </div>
+        <div class="fieldwork">
+          <p class="meta">Field work</p>
+          <ul>
+            <li data-reveal><b>Multirotor</b><span>Built and flown F450 quadcopters and F550 hexacopters — frame up from motors, ESCs, flight controller, and radio.</span></li>
+            <li data-reveal><b>Embedded + ground</b><span>Embedded electronics, autonomous rover experiments, and home automation.</span></li>
+            <li data-reveal><b>Homelab</b><span>A personal homelab for media, monitoring, and distributed-computing experiments.</span></li>
+          </ul>
+          <p class="note">The simulations and physical builds are two sides of the same engineering problem.</p>
+        </div>
       </div>
     </section>
 
-    <!-- ════════ 04 · CASE FILE #01 · ANIMA (HERO) ════════ -->
-    <section class="page case" id="case-1" data-page="3" data-name="ANIMA" data-acc="magenta">
-      <div class="page-bg-halftone"></div>
+    <!-- ================= WORK ================= -->
+    <section class="work" id="work">
+      <div class="wrap">
+        <header class="head">
+          <span class="num">03</span>
+          <h2 data-lines>Selected work</h2>
+          <p class="meta">05 projects · complete systems · honest limits</p>
+        </header>
+        <p class="work-lede" data-reveal>I work across machine learning, systems engineering, security, and autonomous software. Each project started with a problem I wanted to understand or solve. The implementations differ, but they share an emphasis on building complete systems, testing their behaviour, and being honest about their limitations.</p>
+        <ol class="work-index" data-reveal>
+          <li><a href="#case-1"><span>01</span>Anima<i>model internals</i></a></li>
+          <li><a href="#case-2"><span>02</span>BumbleBee<i>grounded QA</i></a></li>
+          <li><a href="#case-3"><span>03</span>Corvex<i>security correlation</i></a></li>
+          <li><a href="#case-4"><span>04</span>GodFather<i>multi-agent trading</i></a></li>
+          <li><a href="#case-5"><span>05</span>Orqis<i>agent operations</i></a></li>
+        </ol>
+      </div>
 
-      <header class="page-head">
-        <div class="ph-num">PAGE / 04</div>
-        <h2 class="ph-title chromatic">CASE FILE <em>#01</em></h2>
-        <div class="ph-sub">LLM INTERNALS · INTERPRETABILITY · HERO FILE</div>
-      </header>
-
-      <div class="case-grid">
-        <figure class="panel panel-img panel-mag" data-img-fx="comic-cyan-mag">
-          <img src="src/images/proj-anima.webp?v=6" alt="Wireframe neural layers with valence, arousal, and uncertainty probe waveforms" loading="lazy" decoding="async" width="960" height="640" />
-          <div class="img-halftone"></div>
-          <figcaption class="img-cap">
-            <span class="ic-num">EXHIBIT A</span>
-            <span class="ic-name">PROBE READOUT</span>
-          </figcaption>
-        </figure>
-
-        <div class="panel panel-title panel-yel">
-          <span class="pt-pre">CASE FILE #01 · HERO</span>
-          <h3 class="case-name">ANIMA</h3>
-          <p class="case-pull">
-            "Hooks into the model while it writes. Valence, arousal, and uncertainty per token — so you can catch a bad stream before it finishes."
-          </p>
-          <a class="case-repo" href="https://github.com/Siddarthb07/Anima" target="_blank" rel="noopener noreferrer" data-cur="open repo">
-            github.com/Anima ↗
-          </a>
-          <p class="case-proof">HF causal LMs · GoEmotions probes · guard</p>
-          <p class="case-proof">MIT · <code>anima api --port 8010</code> · HF Spaces demo</p>
-        </div>
-
-        <div class="panel narr panel-paper">
-          <span class="narr-tag">DOSSIER · BRIEF</span>
-          <p>
-            Anima is an <strong>interpretability meter for Hugging Face causal LMs</strong> — not a claim that the model "feels" anything. Forward hooks grab hidden states at chosen layers while tokens stream. Small <strong>probe heads</strong> map those states to valence, arousal, and uncertainty <em>per token</em>. When the readout looks unreliable, a <strong>guard</strong> recommends abstaining instead of shipping the answer. Evaluated on five open models: TinyLlama 1.1B scored <strong>94/100</strong> on the benchmark's weighted validity rubric (60 = publication bar). Streams over REST and WebSocket, with a dashboard and a public HF Spaces demo.
-          </p>
-          <ul class="case-bullets">
-            <li><b>Why it matters:</b> you see the instability in the activations, not only in the finished sentence</li>
-            <li><b>Hooks:</b> per-token hidden-state capture at selected layers</li>
-            <li><b>Probes:</b> GoEmotions-trained heads for valence, arousal, uncertainty</li>
-            <li><b>Guard:</b> abstain when the readout looks bad (HaluEval + TruthfulQA fixtures)</li>
-          </ul>
-        </div>
-
-        <div class="panel evidence panel-ink">
-          <div class="ev-head">
-            <span>DASH</span><a href="https://huggingface.co/spaces/sidb078/Anima" target="_blank" rel="noopener noreferrer" data-cur="demo"><b>ANIMA READOUT ↗</b></a>
-          </div>
-          <div class="an-dash" id="animaWidget" aria-live="polite">
-            <header class="an-top">
-              <div class="an-brand">
-                <b>anima</b>
-                <span>dimensional readout · valence × arousal · not feelings</span>
-              </div>
-              <div class="an-controls">
-                <button type="button" class="an-btn" id="anStream" data-cur="stream">Stream readout</button>
-                <button type="button" class="an-btn ghost" id="anStop" data-cur="stop">Stop</button>
-              </div>
-            </header>
-            <div class="an-grid">
-              <div class="an-circ" id="anCirc" aria-hidden="true">
-                <svg viewBox="0 0 220 180" class="an-circ-svg">
-                  <line x1="110" y1="12" x2="110" y2="168" stroke="rgba(254,249,237,.18)"/>
-                  <line x1="16" y1="90" x2="204" y2="90" stroke="rgba(254,249,237,.18)"/>
-                  <text x="18" y="24" class="an-q">low aro</text>
-                  <text x="168" y="24" class="an-q">excited</text>
-                  <text x="18" y="168" class="an-q">flat</text>
-                  <text x="162" y="168" class="an-q">stressed</text>
-                  <g id="anDots"></g>
-                  <circle id="anDot" cx="120" cy="80" r="6" fill="var(--cyan)"/>
-                </svg>
-                <div class="an-circ-label">Circumplex (readout)</div>
-              </div>
-              <div class="an-side">
-                <div class="probe-dims">
-                  <div class="probe-row"><span>VALENCE</span><div class="probar"><i id="valBar"></i></div><b id="valNum">+0.12</b></div>
-                  <div class="probe-row"><span>AROUSAL</span><div class="probar"><i id="aroBar"></i></div><b id="aroNum">0.48</b></div>
-                  <div class="probe-row"><span>UNCERT</span><div class="probar"><i id="uncBar"></i></div><b id="uncNum">0.31</b></div>
+      <article class="case" id="case-1" data-fig="03" data-figtext="Tokens rise through five layers; probes read each one before the sentence is finished.">
+        <div class="wrap case-grid">
+          <div class="case-copy">
+            <p class="case-meta" data-reveal><span>01 / 05</span><span>LLM internals · interpretability</span></p>
+            <h3 class="case-name" data-lines>Anima</h3>
+            <p class="case-pull" data-reveal>Understanding language models from the inside.</p>
+            <p class="case-body" data-reveal>Anima investigates internal model representations through forward hooks and lightweight probe heads. It measures signals associated with valence, arousal, and uncertainty across token generation.</p>
+            <p class="case-body" data-reveal>The broader goal is to move beyond detecting unreliable answers after they are generated. Anima explores whether internal representations can help guide generation toward better-supported outputs, with abstention when evidence is insufficient.</p>
+            <div class="actions" data-reveal>
+              <a class="btn" href="https://github.com/Siddarthb07/Anima" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="btn btn-ghost" href="https://huggingface.co/spaces/sidb078/Anima" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>
+            </div>
+            <details class="more" data-reveal><summary>Technical notes</summary><div class="more-body">
+              <p>Text-emotion probes on Hugging Face causal LMs — not a claim that models "feel" anything. Council SoT (<code>benchmarks/reports/council_rollup.json</code>): TinyLlama <strong>94/100</strong> validity (bar ≥60); <strong>6 of 9</strong> models meet the bar. TinyLlama GoEmotions valence Pearson <strong>r ≈ 0.19</strong>. Guard fixtures on HaluEval / TruthfulQA are policy smoke tests, not published hallucination detectors. Brain/fMRI probes remain synthetic-minimal.</p>
+              <p class="proof">HF causal LMs · council rollup · MIT · <code>anima api --port 8010</code></p>
+            </div></details>
+            <details class="more demo" data-reveal><summary>Live demo</summary><div class="more-body">
+              <div class="screen">
+                <div class="screen-head"><span>Dash</span><a href="https://huggingface.co/spaces/sidb078/Anima" target="_blank" rel="noopener noreferrer">Anima readout ↗</a></div>
+                <div class="an-dash" id="animaWidget" aria-live="polite">
+                  <header class="an-top">
+                    <div class="an-brand">
+                      <b>anima</b>
+                      <span>dimensional readout · valence × arousal · not feelings</span>
+                    </div>
+                    <div class="an-controls">
+                      <button type="button" class="an-btn" id="anStream">Stream readout</button>
+                      <button type="button" class="an-btn ghost" id="anStop">Stop</button>
+                    </div>
+                  </header>
+                  <div class="an-grid">
+                    <div class="an-circ" id="anCirc" aria-hidden="true">
+                      <svg viewBox="0 0 220 180" class="an-circ-svg">
+                        <line x1="110" y1="12" x2="110" y2="168" stroke="rgba(254,249,237,.18)"/>
+                        <line x1="16" y1="90" x2="204" y2="90" stroke="rgba(254,249,237,.18)"/>
+                        <text x="18" y="24" class="an-q">low aro</text>
+                        <text x="168" y="24" class="an-q">excited</text>
+                        <text x="18" y="168" class="an-q">flat</text>
+                        <text x="162" y="168" class="an-q">stressed</text>
+                        <g id="anDots"></g>
+                        <circle id="anDot" cx="120" cy="80" r="6" fill="var(--accent)"/>
+                      </svg>
+                      <div class="an-circ-label">Circumplex (readout)</div>
+                    </div>
+                    <div class="an-side">
+                      <div class="probe-dims">
+                        <div class="probe-row"><span>VALENCE</span><div class="probar"><i id="valBar"></i></div><b id="valNum">+0.12</b></div>
+                        <div class="probe-row"><span>AROUSAL</span><div class="probar"><i id="aroBar"></i></div><b id="aroNum">0.48</b></div>
+                        <div class="probe-row"><span>UNCERT</span><div class="probar"><i id="uncBar"></i></div><b id="uncNum">0.31</b></div>
+                      </div>
+                      <div class="an-tokens" id="anTokens"></div>
+                      <div class="probe-meta">
+                        <div><span>TOKEN</span><b id="probeToken">047</b></div>
+                        <div><span>LAYER</span><b id="probeLayer">-4</b></div>
+                        <div><span>STATE</span><b id="probeState">IDLE</b></div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div class="an-tokens" id="anTokens"></div>
-                <div class="probe-meta">
-                  <div><span>TOKEN</span><b id="probeToken">047</b></div>
-                  <div><span>LAYER</span><b id="probeLayer">-4</b></div>
-                  <div><span>STATE</span><b id="probeState">IDLE</b></div>
+                <p class="note">Ported from the Anima dashboard layout (circumplex + bars + token stream). Demo numbers — not a live model. Council SoT: TinyLlama <strong>94/100</strong> · GoEmotions valence <strong>r ≈ 0.19</strong> · 6/9 models meet ≥60. <a href="https://github.com/Siddarthb07/Anima/blob/main/benchmarks/reports/council_rollup.json" target="_blank" rel="noopener noreferrer">council_rollup ↗</a> · <a href="https://huggingface.co/spaces/sidb078/Anima" target="_blank" rel="noopener noreferrer">HF Spaces ↗</a></p>
+              </div>
+            </div></details>
+          </div>
+        </div>
+      </article>
+
+      <article class="case" id="case-2" data-fig="04" data-figtext="A sealed evidence pack, one cell per passage. Covered asks light their cells (mint, cited); thin asks bounce off (orange, refused).">
+        <div class="wrap case-grid">
+          <div class="case-copy">
+            <p class="case-meta" data-reveal><span>02 / 05</span><span>Transformer-free · ask / cite / refuse</span><span class="badge">Open</span></p>
+            <h3 class="case-name" data-lines>BumbleBee</h3>
+            <p class="case-pull" data-reveal>Grounded question answering without transformers.</p>
+            <p class="case-body" data-reveal>BumbleBee is an independently developed, transformer-free question-answering system built around a GRU encoder, evidence correlation, and a coverage gate. It answers with citations when the available evidence supports an answer and refuses when it does not.</p>
+            <p class="case-body" data-reveal>The project explores whether a different architecture can make grounded retrieval and refusal practical without a conventional transformer backend. On the sealed same-protocol pack, CEC edges BM25 on in-domain F1 (<strong>0.134 vs 0.133</strong>; confidence intervals overlap) with stronger held-out OOD refuse — not a chatbot win, and not LLM quality parity.</p>
+            <div class="actions" data-reveal>
+              <a class="btn" href="https://github.com/Siddarthb07/bumblebee-cec" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+            <details class="more" data-reveal><summary>Technical notes</summary><div class="more-body">
+              <p>Question → local GRU state encoder → SoftCorrelator → CoverageGate → cite or refuse. Skills (chat / math / code) can short-circuit; hard asks fall back to CEC. Product skills ≠ core CEC. Sealed pack ~11.6k passages. See <code>docs/RESULTS.md</code>.</p>
+              <p class="proof">Open <code>bumblebee-cec</code> · <code>python -m bumblebee.cli ask</code></p>
+            </div></details>
+            <details class="more demo" data-reveal><summary>Live demo</summary><div class="more-body">
+              <div class="screen">
+                <div class="screen-head"><span>Dash</span><b>BumbleBee CEC · ask / cite / refuse</b></div>
+                <div class="bee-dash" id="bumbleWidget" aria-live="polite">
+                  <header class="bee-top">
+                    <div class="bee-brand">
+                      <b>Bumblebee CEC</b>
+                      <span>ask · cite · refuse · demo pack</span>
+                    </div>
+                  </header>
+                  <div class="bee-log" id="beeLog"></div>
+                  <div class="bee-chips" id="beeChips" aria-label="Demo prompts"></div>
+                  <p class="bee-foot">Sealed pack · CEC 0.134 vs BM25 0.133 · CIs overlap · demo output, not a live model</p>
                 </div>
+                <p class="note">Scripted sealed-pack demo shaped like <code>bumblebee dash</code>. Demo output, not a live model run. <a href="https://github.com/Siddarthb07/bumblebee-cec" target="_blank" rel="noopener noreferrer">bumblebee-cec ↗</a></p>
               </div>
+            </div></details>
+          </div>
+        </div>
+      </article>
+
+      <article class="case" id="case-3" data-fig="05" data-figtext="Attacker → host-a → host-b → host-c. Weak per-host sparks fuse into one orange campaign trail; mint rings = dry-run shields, containment locked.">
+        <div class="wrap case-grid">
+          <div class="case-copy">
+            <p class="case-meta" data-reveal><span>03 / 05</span><span>Security · multi-host · correlate</span><span class="badge">Open</span></p>
+            <h3 class="case-name" data-lines>Corvex</h3>
+            <p class="case-pull" data-reveal>Seeing attacks as campaigns, not isolated alerts.</p>
+            <p class="case-body" data-reveal>Corvex is a multi-host security correlation system that combines weak signals across machines into a unified attack timeline. It uses signed event messages and ATT&amp;CK-oriented correlation to connect authentication anomalies, potential exfiltration, and reconnaissance activity.</p>
+            <p class="case-body" data-reveal>The emphasis is on making distributed activity understandable to an analyst, with containment gated behind explicit verification.</p>
+            <div class="actions" data-reveal>
+              <a class="btn" href="https://github.com/Siddarthb07/corvex" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
-          </div>
-          <p class="ev-note">Ported from the Anima dashboard layout (circumplex + bars + token stream). Demo numbers. Benchmark: TinyLlama 1.1B validity score <strong>94/100</strong> (60 = publication bar) · GoEmotions valence Pearson <strong>r ≈ 0.19</strong>. <a href="https://github.com/Siddarthb07/Anima/blob/main/docs/BENCHMARK_REPORT.md" target="_blank" rel="noopener noreferrer">benchmark ↗</a> · <a href="https://huggingface.co/spaces/sidb078/Anima" target="_blank" rel="noopener noreferrer">HF Spaces ↗</a></p>
-        </div>
-
-        <div class="sfx sfx-case sfx-mag">PROBE!</div>
-      </div>
-    </section>
-
-        <!-- ════════ 05 · CASE FILE #02 · BUMBLEBEE ════════ -->
-    <section class="page case" id="case-2" data-page="4" data-name="BUMBLEBEE" data-acc="yellow">
-      <div class="page-bg-halftone"></div>
-
-      <header class="page-head">
-        <div class="ph-num">PAGE / 05</div>
-        <h2 class="ph-title chromatic">CASE FILE <em>#02</em></h2>
-        <div class="ph-sub">TRANSFORMER-FREE ARCH · ASK / CITE / REFUSE · PRIVATE REPO</div>
-      </header>
-
-      <div class="case-grid case-grid-flip">
-        <figure class="panel panel-img panel-yel" data-img-fx="comic-mag-yel">
-          <img src="src/images/proj-bumblebee-plate.webp?v=6" alt="BumbleBee transformer-free LLM architecture · GRU encoder correlator coverage gate cite or refuse" loading="lazy" decoding="async" width="960" height="640" />
-          <div class="img-halftone"></div>
-          <figcaption class="img-cap">
-            <span class="ic-num">EXHIBIT B</span>
-            <span class="ic-name">TRANSFORMER-FREE LLM</span>
-          </figcaption>
-        </figure>
-
-        <div class="panel panel-title panel-mag">
-          <span class="pt-pre">CASE FILE #02 · PRIVATE</span>
-          <h3 class="case-name">BUMBLEBEE</h3>
-          <p class="case-pull">
-            "Transformer-free grounded QA: cite when the pack covers it, refuse when it doesn't — no HF transformer on the product path."
-          </p>
-          <span class="case-repo case-repo-soon" data-cur="private">
-            private repo
-          </span>
-          <p class="case-proof">CEC · GRU encoder · SoftCorrelator · CoverageGate</p>
-          <p class="case-proof">no HF transformer on the product path · <code>python -m bumblebee.cli ask</code></p>
-        </div>
-
-        <div class="panel narr panel-paper">
-          <span class="narr-tag">DOSSIER · ARCHITECTURE</span>
-          <p>
-            Private research system: a <strong>transformer-free alternative for closed-corpus QA</strong>. Question → local GRU state encoder → SoftCorrelator over a frozen evidence pack → <strong>CoverageGate</strong> → answer with citations, or refuse. Skills (chat / math / code) can short-circuit via packs and tools; hard asks fall back to CEC. <strong>Not a frontier next-token LLM.</strong> Not a Hugging Face transformer backend on the product path. The point is honesty under a sealed pack: cite what you can ground, refuse the rest.
-          </p>
-          <ul class="case-bullets">
-            <li><b>Why it matters:</b> refuse-by-design beats a fluent wrong answer on a thin corpus</li>
-            <li><b>Encoder + correlator:</b> local GRU state · sparsemax mass across evidence cells</li>
-            <li><b>Gate:</b> cite with sources, or refuse when coverage fails</li>
-            <li><b>Honesty:</b> BM25 still leads in-domain F1 on the sealed pack · skills ≠ core CEC</li>
-          </ul>
-        </div>
-
-        <div class="panel evidence panel-ink">
-          <div class="ev-head">
-            <span>DASH</span><b>BUMBLEBEE CEC · ASK / CITE / REFUSE</b>
-          </div>
-          <div class="bee-dash" id="bumbleWidget" aria-live="polite">
-            <header class="bee-top">
-              <div class="bee-brand">
-                <b>Bumblebee CEC</b>
-                <span>ask · cite · refuse · demo pack</span>
-              </div>
-            </header>
-            <div class="bee-log" id="beeLog"></div>
-            <div class="bee-chips" id="beeChips" aria-label="Demo prompts"></div>
-            <p class="bee-foot">Better at OOD refuse + citations · worse at in-domain F1 vs BM25 · not a live model</p>
-          </div>
-          <p class="ev-note">Scripted sealed-pack demo shaped like <code>bumblebee dash</code>. Demo output, not a live model run. Private repo.</p>
-        </div>
-      </div>
-    </section>
-
-<!-- ════════ 05 · CASE FILE #03 · CORVEX ════════ -->
-    <section class="page case" id="case-3" data-page="5" data-name="CORVEX" data-acc="cyan">
-      <div class="page-bg-halftone"></div>
-
-      <header class="page-head">
-        <div class="ph-num">PAGE / 06</div>
-        <h2 class="ph-title chromatic">CASE FILE <em>#03</em></h2>
-        <div class="ph-sub">SECURITY · MULTI-HOST · CORRELATE</div>
-      </header>
-
-      <div class="case-grid case-grid-flip">
-        <figure class="panel panel-img panel-cyan" data-img-fx="comic-cyan-mag">
-          <img src="src/images/proj-corvex.webp?v=6" alt="Corvex operational plate · hosts correlating weak signals into a campaign timeline with gated isolate" loading="lazy" decoding="async" width="960" height="640" />
-          <div class="img-halftone"></div>
-          <figcaption class="img-cap">
-            <span class="ic-num">EXHIBIT C</span>
-            <span class="ic-name">CAMPAIGN TIMELINE</span>
-          </figcaption>
-        </figure>
-
-        <div class="panel panel-title panel-yel">
-          <span class="pt-pre">CASE FILE #03</span>
-          <h3 class="case-name">CORVEX</h3>
-          <p class="case-pull">
-            "Weak per-host alerts become one campaign timeline. No LLM. No cloud API. Containment stays locked until you unlock it."
-          </p>
-          <a class="case-repo" href="https://github.com/Siddarthb07/corvex" target="_blank" rel="noopener noreferrer" data-cur="open repo">
-            github.com/corvex ↗
-          </a>
-          <p class="case-proof">lateral_auth · micro_exfil · recon_fanout</p>
-          <p class="case-proof">MIT · <code>corvex replay · corvex dash</code> · sealed eval</p>
-        </div>
-
-        <div class="panel narr panel-paper">
-          <span class="narr-tag">DOSSIER · BRIEF</span>
-          <p>
-            Multi-host <strong>campaign correlator</strong> for threat hunting. Each host runs weak detectors (<code>lateral_auth</code>, <code>micro_exfil</code>, <code>recon_fanout</code>). Corvex fuses the HMAC-signed events into one ATT&amp;CK-shaped timeline so an analyst sees the <em>campaign</em>, not a pile of unrelated alerts. Observe-only sensors: Windows via <code>wevtutil</code>, macOS via <code>lsof</code> (plus optional channels). <strong>Live containment stays locked off by default.</strong> Holds on synthetic ATT&amp;CK-shaped fleets; not yet validated on real enterprise telemetry or a pure-benign baseline.
-          </p>
-          <ul class="case-bullets">
-            <li><b>Why it matters:</b> single-host noise becomes a cross-host story you can act on</li>
-            <li><b>Correlate:</b> stitch lateral / exfil / recon across host-a · host-b · host-c</li>
-            <li><b>Sensors:</b> Windows + macOS, observe-only · sealed eval reports P / R / F1</li>
-            <li><b>Gated contain:</b> dry-run isolate first; live actuators stay off</li>
-          </ul>
-        </div>
-
-        <div class="panel evidence panel-ink">
-          <div class="ev-head">
-            <span>DASH</span><a href="https://github.com/Siddarthb07/corvex" target="_blank" rel="noopener noreferrer" data-cur="demo"><b>CORVEX RUN FEED ↗</b></a>
-          </div>
-
-          <div class="cx-app" id="corvexWidget" aria-live="polite">
-            <header class="cx-top">
-              <div class="cx-brand">Corvex <span>run feed</span></div>
-              <div class="cx-top-actions">
-                <div class="cx-controls">
-                  <button type="button" class="cx-btn" id="cxPlay" data-cur="play">Play attack</button>
-                  <button type="button" class="cx-btn" id="cxReplay" data-cur="replay">Replay</button>
+            <details class="more" data-reveal><summary>Technical notes</summary><div class="more-body">
+              <p>Detectors: <code>lateral_auth</code>, <code>micro_exfil</code>, <code>recon_fanout</code>. Observe-only sensors (Windows / macOS). Live containment locked by default. Holds on synthetic ATT&amp;CK-shaped fleets — not validated on real enterprise telemetry or pure-benign baselines.</p>
+              <p class="proof">MIT · <code>corvex replay · corvex dash</code> · sealed eval</p>
+            </div></details>
+            <details class="more demo" data-reveal><summary>Live demo</summary><div class="more-body">
+              <div class="screen">
+                <div class="screen-head"><span>Dash</span><a href="https://github.com/Siddarthb07/corvex" target="_blank" rel="noopener noreferrer">Corvex run feed ↗</a></div>
+                <div class="cx-app" id="corvexWidget" aria-live="polite">
+                  <header class="cx-top">
+                    <div class="cx-brand">Corvex <span>run feed</span></div>
+                    <div class="cx-top-actions">
+                      <div class="cx-controls">
+                        <button type="button" class="cx-btn" id="cxPlay">Play attack</button>
+                        <button type="button" class="cx-btn" id="cxReplay">Replay</button>
+                      </div>
+                      <div class="cx-pulse" id="cxPulse"><i></i><span>LIVE</span></div>
+                      <div class="cx-phase" id="cxPhase">IDLE</div>
+                    </div>
+                  </header>
+                  <div class="cx-kpis">
+                    <div class="cx-kpi"><b id="cxKpiHosts">3</b><span>hosts</span></div>
+                    <div class="cx-kpi"><b id="cxKpiEvents">0</b><span>events</span></div>
+                    <div class="cx-kpi"><b id="cxKpiCamp">0</b><span>campaigns</span></div>
+                    <div class="cx-kpi"><b id="cxKpiAct">observe</b><span>contain</span></div>
+                  </div>
+                  <div class="cx-stage">
+                    <section class="cx-map">
+                      <svg viewBox="40 70 680 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <circle class="cx-attacker" cx="120" cy="280" r="34"/>
+                        <text class="cx-label" x="120" y="286" text-anchor="middle">Attacker</text>
+                        <text class="cx-sub" x="120" y="330" text-anchor="middle">10.1.0.5</text>
+                        <path id="cxLinkA" class="cx-link" d="M154 260 C260 180 320 150 378 145"/>
+                        <path id="cxLinkB" class="cx-link" d="M154 280 C300 280 480 280 578 280"/>
+                        <path id="cxLinkC" class="cx-link" d="M154 300 C260 380 320 410 378 415"/>
+                        <path id="cxMeshAB" class="cx-mesh" d="M462 155 L578 255"/>
+                        <path id="cxMeshBC" class="cx-mesh" d="M578 305 L462 405"/>
+                        <path id="cxMeshAC" class="cx-mesh" d="M420 182 L420 378"/>
+                        <circle id="cxHostA" class="cx-host" cx="420" cy="140" r="42"/>
+                        <circle id="cxShieldA" class="cx-shield" cx="420" cy="140" r="54"/>
+                        <text class="cx-label" x="420" y="146" text-anchor="middle">host-a</text>
+                        <text class="cx-sub" x="420" y="198" text-anchor="middle">workstation</text>
+                        <circle id="cxHostB" class="cx-host" cx="620" cy="280" r="42"/>
+                        <circle id="cxShieldB" class="cx-shield" cx="620" cy="280" r="54"/>
+                        <text class="cx-label" x="620" y="286" text-anchor="middle">host-b</text>
+                        <text class="cx-sub" x="620" y="338" text-anchor="middle">fileserver</text>
+                        <circle id="cxHostC" class="cx-host" cx="420" cy="420" r="42"/>
+                        <circle id="cxShieldC" class="cx-shield" cx="420" cy="420" r="54"/>
+                        <text class="cx-label" x="420" y="426" text-anchor="middle">host-c</text>
+                        <text class="cx-sub" x="420" y="478" text-anchor="middle">jump box</text>
+                        <text id="cxCamp" class="cx-camp" x="560" y="100" opacity="0">camp-lateral-alice</text>
+                      </svg>
+                      <div class="cx-caption" id="cxCaption">Waiting for attack…</div>
+                    </section>
+                    <aside class="cx-feed">
+                      <h3>EVENT STREAM</h3>
+                      <div class="cx-stream" id="cxStream"></div>
+                    </aside>
+                  </div>
+                  <footer class="cx-foot">
+                    <span class="cx-hint">Synthetic sandbox · interrupt = dry-run IsolateHost · live actuators off</span>
+                    <div class="cx-legend">
+                      <span><i class="atk"></i>attack</span>
+                      <span><i class="det"></i>detect</span>
+                      <span><i class="def"></i>defend</span>
+                    </div>
+                  </footer>
                 </div>
-                <div class="cx-pulse" id="cxPulse"><i></i><span>LIVE</span></div>
-                <div class="cx-phase" id="cxPhase">IDLE</div>
+                <p class="note">Chrome from <code>corvex dash</code> run-feed. Widget is a demo theatre — sealed synthetic packs, <em>not</em> commercial SOC parity. <a href="https://github.com/Siddarthb07/corvex" target="_blank" rel="noopener noreferrer">repo + demos ↗</a></p>
               </div>
-            </header>
-
-            <div class="cx-kpis">
-              <div class="cx-kpi"><b id="cxKpiHosts">3</b><span>hosts</span></div>
-              <div class="cx-kpi"><b id="cxKpiEvents">0</b><span>events</span></div>
-              <div class="cx-kpi"><b id="cxKpiCamp">0</b><span>campaigns</span></div>
-              <div class="cx-kpi"><b id="cxKpiAct">observe</b><span>contain</span></div>
-            </div>
-
-            <div class="cx-stage">
-              <section class="cx-map">
-                <svg viewBox="40 70 680 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                  <circle class="cx-attacker" cx="120" cy="280" r="34"/>
-                  <text class="cx-label" x="120" y="286" text-anchor="middle">Attacker</text>
-                  <text class="cx-sub" x="120" y="330" text-anchor="middle">10.1.0.5</text>
-
-                  <path id="cxLinkA" class="cx-link" d="M154 260 C260 180 320 150 378 145"/>
-                  <path id="cxLinkB" class="cx-link" d="M154 280 C300 280 480 280 578 280"/>
-                  <path id="cxLinkC" class="cx-link" d="M154 300 C260 380 320 410 378 415"/>
-                  <path id="cxMeshAB" class="cx-mesh" d="M462 155 L578 255"/>
-                  <path id="cxMeshBC" class="cx-mesh" d="M578 305 L462 405"/>
-                  <path id="cxMeshAC" class="cx-mesh" d="M420 182 L420 378"/>
-
-                  <circle id="cxHostA" class="cx-host" cx="420" cy="140" r="42"/>
-                  <circle id="cxShieldA" class="cx-shield" cx="420" cy="140" r="54"/>
-                  <text class="cx-label" x="420" y="146" text-anchor="middle">host-a</text>
-                  <text class="cx-sub" x="420" y="198" text-anchor="middle">workstation</text>
-
-                  <circle id="cxHostB" class="cx-host" cx="620" cy="280" r="42"/>
-                  <circle id="cxShieldB" class="cx-shield" cx="620" cy="280" r="54"/>
-                  <text class="cx-label" x="620" y="286" text-anchor="middle">host-b</text>
-                  <text class="cx-sub" x="620" y="338" text-anchor="middle">fileserver</text>
-
-                  <circle id="cxHostC" class="cx-host" cx="420" cy="420" r="42"/>
-                  <circle id="cxShieldC" class="cx-shield" cx="420" cy="420" r="54"/>
-                  <text class="cx-label" x="420" y="426" text-anchor="middle">host-c</text>
-                  <text class="cx-sub" x="420" y="478" text-anchor="middle">jump box</text>
-
-                  <text id="cxCamp" class="cx-camp" x="560" y="100" opacity="0">camp-lateral-alice</text>
-                </svg>
-                <div class="cx-caption" id="cxCaption">Waiting for attack…</div>
-              </section>
-
-              <aside class="cx-feed">
-                <h3>EVENT STREAM</h3>
-                <div class="cx-stream" id="cxStream"></div>
-              </aside>
-            </div>
-
-            <footer class="cx-foot">
-              <span class="cx-hint">Synthetic sandbox · interrupt = dry-run IsolateHost · live actuators off</span>
-              <div class="cx-legend">
-                <span><i class="atk"></i>attack</span>
-                <span><i class="det"></i>detect</span>
-                <span><i class="def"></i>defend</span>
-              </div>
-            </footer>
+            </div></details>
           </div>
-
-          <p class="ev-note">Chrome from <code>corvex dash</code> run-feed. Widget is a demo theatre — sealed synthetic packs, <em>not</em> commercial SOC parity. <a href="https://github.com/Siddarthb07/corvex" target="_blank" rel="noopener noreferrer">repo + demos ↗</a></p>
         </div>
+      </article>
 
-        <div class="sfx sfx-case">CORRELATE!</div>
-      </div>
-    </section>
-
-        <!-- ════════ 07 · CASE FILE #04 · GODFATHER ════════ -->
-    <section class="page case" id="case-4" data-page="6" data-name="GODFATHER" data-acc="red">
-      <div class="page-bg-halftone"></div>
-
-      <header class="page-head">
-        <div class="ph-num">PAGE / 07</div>
-        <h2 class="ph-title chromatic">CASE FILE <em>#04</em></h2>
-        <div class="ph-sub">MULTI-AGENT DESK · NSE PAPER · PRIVATE REPO</div>
-      </header>
-
-      <div class="case-grid case-grid-flip">
-        <figure class="panel panel-img panel-yel" data-img-fx="comic-mag-yel">
-          <img src="src/images/proj-godfather-plate.webp?v=6" alt="GodFather plate · twenty mini agents at a desk debating buy sell hold with papers" loading="eager" decoding="async" width="960" height="640" />
-          <div class="img-halftone"></div>
-          <figcaption class="img-cap">
-            <span class="ic-num">EXHIBIT D</span>
-            <span class="ic-name">20-AGENT BUY/SELL DESK</span>
-          </figcaption>
-        </figure>
-
-        <div class="panel panel-title panel-yel">
-          <span class="pt-pre">CASE FILE #04 · PRIVATE</span>
-          <h3 class="case-name">GODFATHER</h3>
-          <p class="case-pull">
-            "A multi-agent NSE paper desk. Scout ranks. Risk can only cut size. Session owns the open — never silent live money."
-          </p>
-          <span class="case-repo case-repo-soon" data-cur="private">
-            private repo
-          </span>
-          <p class="case-proof">Scout · Risk · Session · shared ledger</p>
-          <p class="case-proof">paper / session-sim · not investment advice</p>
-        </div>
-
-        <div class="panel narr panel-paper">
-          <span class="narr-tag">DOSSIER · MULTI-AGENT</span>
-          <p>
-            Private multi-agent auto-trade orchestration for NSE research. Specialized agents share one desk: <strong>Scout</strong> ranks prior-session bulk/block BUY filings (no lookahead), <strong>Risk</strong> enforces fail-closed capital caps and cooldowns, <strong>Session</strong> owns open-range entry and same-day exits. Their outputs fuse into a single paper ticket. <strong>Risk may cut size or force cash — it is never allowed to raise risk.</strong> Paper / session-sim only. Not investment advice.
-          </p>
-          <ul class="case-bullets">
-            <li><b>Why it matters:</b> agents debate under hard risk gates, not free-form "buy" chatter</li>
-            <li><b>Scout:</b> prior-session bulk/block BUY · no lookahead</li>
-            <li><b>Risk:</b> capital-use fraction · cooldowns · fail-closed (cut only)</li>
-            <li><b>Session:</b> open-range entry · SL + soft trail · close · CLAIMS.md honesty</li>
-          </ul>
-        </div>
-
-        <div class="panel evidence panel-ink">
-          <div class="ev-head">
-            <span>DASH</span><b>GODFATHER · /rank · /session/simulate</b>
-          </div>
-          <div class="gf-dash" id="godfatherWidget" aria-live="polite">
-            <header class="gf-top">
-              <div class="gf-brand">GodFather <span>paper session-sim API</span></div>
-              <div class="gf-controls">
-                <button type="button" class="gf-btn" id="gfRank" data-cur="rank">POST /rank</button>
-                <button type="button" class="gf-btn" id="gfSim" data-cur="simulate">POST /session/simulate</button>
-              </div>
-              <div class="gf-phase" id="gfPhase">IDLE</div>
-            </header>
-            <div class="gf-claims" id="gfClaims">paper_only · live_guaranteed=false · not investment advice</div>
-            <div class="gf-layout">
-              <section class="gf-panel">
-                <h4>RANKED PICKS</h4>
-                <table class="gf-table" id="gfPicks">
-                  <thead><tr><th>#</th><th>ticker</th><th>WR</th><th>score</th><th>agent</th></tr></thead>
-                  <tbody></tbody>
-                </table>
-              </section>
-              <section class="gf-panel">
-                <h4>SESSION LEDGER</h4>
-                <div class="gf-knobs">
-                  <span>cap_use <b>0.85</b></span>
-                  <span>max_pos <b>2</b></span>
-                  <span>trail <b>1%</b></span>
-                  <span>cost <b>~30bps</b></span>
+      <article class="case" id="case-4" data-fig="06" data-figtext="A paper desk: three agents feed the live candle. The orange line is the risk ceiling: risk can only cut a position, never grow it.">
+        <div class="wrap case-grid">
+          <div class="case-copy">
+            <p class="case-meta" data-reveal><span>04 / 05</span><span>Multi-agent desk · NSE paper</span><span class="badge">Private</span></p>
+            <h3 class="case-name" data-lines>GodFather</h3>
+            <p class="case-pull" data-reveal>Multi-agent trading research with constrained risk.</p>
+            <p class="case-body" data-reveal>GodFather is a multi-agent research and paper-trading system for Indian markets. Specialized agents handle candidate ranking, risk management, and trading-session execution. Their outputs are combined into a single decision pipeline.</p>
+            <p class="case-body" data-reveal>An important design constraint: the risk agent can reduce exposure or force a position to cash, but cannot increase risk. Research and simulation — not live-money performance claims.</p>
+            <div class="actions" data-reveal><span class="btn btn-muted">Private repo</span></div>
+            <details class="more" data-reveal><summary>Technical notes</summary><div class="more-body">
+              <p><strong>Scout</strong> ranks prior-session bulk/block BUY filings (no lookahead). <strong>Risk</strong> enforces fail-closed capital caps and cooldowns — cut only. <strong>Session</strong> owns open-range entry and same-day exits. Paper / session-sim only. Not investment advice.</p>
+              <p class="proof">Scout · Risk · Session · shared ledger · paper only</p>
+            </div></details>
+            <details class="more demo" data-reveal><summary>Live demo</summary><div class="more-body">
+              <div class="screen">
+                <div class="screen-head"><span>Dash</span><b>GodFather · /rank · /session/simulate</b></div>
+                <div class="gf-dash" id="godfatherWidget" aria-live="polite">
+                  <header class="gf-top">
+                    <div class="gf-brand">GodFather <span>paper session-sim API</span></div>
+                    <div class="gf-controls">
+                      <button type="button" class="gf-btn" id="gfRank">POST /rank</button>
+                      <button type="button" class="gf-btn" id="gfSim">POST /session/simulate</button>
+                    </div>
+                    <div class="gf-phase" id="gfPhase">IDLE</div>
+                  </header>
+                  <div class="gf-claims" id="gfClaims">paper_only · live_guaranteed=false · not investment advice</div>
+                  <div class="gf-layout">
+                    <section class="gf-panel">
+                      <h4>RANKED PICKS</h4>
+                      <table class="gf-table" id="gfPicks">
+                        <thead><tr><th>#</th><th>ticker</th><th>WR</th><th>score</th><th>agent</th></tr></thead>
+                        <tbody></tbody>
+                      </table>
+                    </section>
+                    <section class="gf-panel">
+                      <h4>SESSION LEDGER</h4>
+                      <div class="gf-knobs">
+                        <span>cap_use <b>0.85</b></span>
+                        <span>max_pos <b>2</b></span>
+                        <span>trail <b>1%</b></span>
+                        <span>cost <b>~30bps</b></span>
+                      </div>
+                      <div class="gf-agents" id="gfAgents">
+                        <div class="gf-agent" id="gfScout"><span>SCOUT</span><b>…</b></div>
+                        <div class="gf-agent" id="gfRisk"><span>RISK</span><b>…</b></div>
+                        <div class="gf-agent" id="gfSession"><span>SESSION</span><b>…</b></div>
+                      </div>
+                      <div class="gf-ticket" id="gfTicket">awaiting simulate…</div>
+                      <div class="gf-ledger" id="gfLedger"></div>
+                    </section>
+                  </div>
                 </div>
-                <div class="gf-agents" id="gfAgents">
-                  <div class="gf-agent" id="gfScout"><span>SCOUT</span><b>…</b></div>
-                  <div class="gf-agent" id="gfRisk"><span>RISK</span><b>…</b></div>
-                  <div class="gf-agent" id="gfSession"><span>SESSION</span><b>…</b></div>
+                <p class="note">Layout mirrors GodFather FastAPI surface (<code>/rank</code>, <code>/session/simulate</code>, <code>/claims</code>). Demo numbers · paper only · private repo.</p>
+              </div>
+            </div></details>
+          </div>
+        </div>
+      </article>
+
+      <article class="case" id="case-5" data-fig="07" data-figtext="Logs scroll left; runaway loop gets caught → explain → diff patch → human gate. Mint main on the right never silent-merges.">
+        <div class="wrap case-grid">
+          <div class="case-copy">
+            <p class="case-meta" data-reveal><span>05 / 05</span><span>DevOps · agents · self-healing</span><span class="badge">Cofounder</span></p>
+            <h3 class="case-name" data-lines>Orqis</h3>
+            <p class="case-pull" data-reveal>Making autonomous software systems easier to operate.</p>
+            <p class="case-body" data-reveal>Orqis is an agent-operations platform that monitors execution, identifies incidents such as runaway tool loops, explains failures, and proposes code-level fixes. It combines deterministic remediation with confidence-gated assistance and produces reviewable patches.</p>
+            <p class="case-body" data-reveal>Changes remain under human approval. The system is designed to assist engineering teams without giving autonomous agents unrestricted control over production code.</p>
+            <div class="actions" data-reveal>
+              <a class="btn" href="https://orqis-auto-agent-dev-ops.vercel.app" target="_blank" rel="noopener noreferrer">Live product ↗</a>
+              <a class="btn btn-ghost" href="https://github.com/VoidRaghav/Orqis-Auto-Agent-DevOps" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            </div>
+            <details class="more" data-reveal><summary>Technical notes</summary><div class="more-body">
+              <p>Detect → explain (MCP) → libcst patch / PR → human review. Never silent-pushes the default branch. Dogfood pattern — not a published accuracy score.</p>
+              <p class="proof">cofounder · FastAPI · libcst · MCP · Redis · human review before merge</p>
+            </div></details>
+            <details class="more demo" data-reveal><summary>Live demo</summary><div class="more-body">
+              <div class="screen">
+                <div class="screen-head"><span>Dash</span><a href="https://orqis-auto-agent-dev-ops.vercel.app" target="_blank" rel="noopener noreferrer">Orqis incident console ↗</a></div>
+                <div class="oq-dash" id="orqisWidget" aria-live="polite">
+                  <header class="oq-top">
+                    <div class="oq-brand"><b>orqis</b><span>detect → explain → patch → human review</span></div>
+                    <button type="button" class="oq-btn" id="oqRun">Replay incident</button>
+                    <div class="oq-phase" id="oqPhase">IDLE</div>
+                  </header>
+                  <div class="oq-stages" id="oqStages">
+                    <div class="oq-stage" data-s="detect"><span>01</span><b>DETECT</b><i>runaway tool loop</i></div>
+                    <div class="oq-stage" data-s="explain"><span>02</span><b>EXPLAIN</b><i>MCP RCA</i></div>
+                    <div class="oq-stage" data-s="patch"><span>03</span><b>PATCH</b><i>libcst diff</i></div>
+                    <div class="oq-stage" data-s="review"><span>04</span><b>REVIEW</b><i>PR required</i></div>
+                    <div class="oq-stage" data-s="refuse"><span>05</span><b>REFUSE</b><i>no silent push</i></div>
+                  </div>
+                  <div class="oq-log" id="oqLog"></div>
                 </div>
-                <div class="gf-ticket" id="gfTicket">awaiting simulate…</div>
-                <div class="gf-ledger" id="gfLedger"></div>
-              </section>
-            </div>
+                <p class="note">Incident console shaped like the live product flow. Dogfood pattern, not a published accuracy score. <a href="https://github.com/VoidRaghav/Orqis-Auto-Agent-DevOps" target="_blank" rel="noopener noreferrer">source ↗</a></p>
+              </div>
+            </div></details>
           </div>
-          <p class="ev-note">Layout mirrors GodFather FastAPI surface (<code>/rank</code>, <code>/session/simulate</code>, <code>/claims</code>). Demo numbers · paper only · private repo.</p>
+        </div>
+      </article>
+    </section>
+
+<!-- ================= PATH ================= -->
+    <section class="section" id="path" data-fig="08" data-figtext="Four stations. Research, engineering, product — shipped every quarter.">
+      <div class="wrap path-grid">
+        <div>
+          <header class="head">
+            <span class="num">04</span>
+            <h2 data-lines>Path</h2>
+            <p class="meta">research · engineering · entrepreneurship</p>
+          </header>
+          <ol class="timeline">
+            <li data-reveal>
+              <span class="when">May 2025</span>
+              <div>
+                <p class="path-kind">Research internship</p>
+                <h3>Indian Institute of Science <i>Bangalore</i></h3>
+                <p>Worked with experimental fluid dynamics and vortex-ring phenomena. Built an OpenCV-based tracker to measure ring diameter and propagation speed, which informed my subsequent independent simulation work.</p>
+                <p class="proof">Proof: <a class="inline" href="https://github.com/Siddarthb07/vortex-tracker" target="_blank" rel="noopener noreferrer">vortex-tracker ↗</a> · <a class="inline" href="https://github.com/Siddarthb07/Drone-Vortex-Ring-Simulation" target="_blank" rel="noopener noreferrer">VRS sim ↗</a> · <a class="inline" href="https://github.com/Siddarthb07/Propeller-simulator" target="_blank" rel="noopener noreferrer">Propeller ↗</a></p>
+              </div>
+            </li>
+            <li data-reveal>
+              <span class="when">2025</span>
+              <div>
+                <p class="path-kind">Engineering</p>
+                <h3>Vegam Solutions</h3>
+                <p>Worked on physical engineering problems involving water-based air filtration, sensors, and system iteration.</p>
+              </div>
+            </li>
+            <li data-reveal>
+              <span class="when">2026</span>
+              <div>
+                <p class="path-kind">Software engineering</p>
+                <h3>Vegam Solutions</h3>
+                <p>Worked on a text-to-SQL retrieval system, exploring natural-language interaction with structured enterprise data, schema awareness, and query validation. Internals stay NDA-restricted; clean-room public rebuild: <a class="inline" href="https://github.com/Siddarthb07/text2sql-rag" target="_blank" rel="noopener noreferrer">text2sql-rag ↗</a>.</p>
+              </div>
+            </li>
+            <li class="now" data-reveal>
+              <span class="when"><i class="live"></i>Now</span>
+              <div>
+                <p class="path-kind">Entrepreneurship &amp; product</p>
+                <h3>Athera · Founder</h3>
+                <p>Building AI automation systems for small and medium-sized businesses — operational workflows, integrations, and software delivery. <a class="inline" href="https://athera.digital" target="_blank" rel="noopener noreferrer">athera.digital ↗</a></p>
+                <h3 class="path-sub">VidhiSetu · Founder</h3>
+                <p>Building legal research infrastructure for Indian legal materials, with grounded retrieval, citation auditing, and mechanisms to reject unsupported claims. Developed and tested with feedback from legal professionals and CLAT students. <a class="inline" href="https://github.com/Siddarthb07/VidhiSethu" target="_blank" rel="noopener noreferrer">docs ↗</a></p>
+              </div>
+            </li>
+            <li data-reveal>
+              <span class="when">Ongoing</span>
+              <div>
+                <p class="path-kind">Independent research &amp; engineering</p>
+                <h3>Across the portfolio</h3>
+                <p>Across Anima, BumbleBee, Corvex, Drift, GodFather, and other systems, I have explored problems in interpretability, grounded AI, security, clinical risk, and autonomous software. These projects have moved beyond prototypes into completed implementations and evaluations. Research submissions and product validation remain separate milestones.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
-<!-- ════════ CASE FILE #05 · ORQIS ════════ -->
-    <section class="page case" id="case-5" data-page="7" data-name="ORQIS" data-acc="cyan">
-      <div class="page-bg-halftone"></div>
-
-      <header class="page-head">
-        <div class="ph-num">PAGE / 08</div>
-        <h2 class="ph-title chromatic">CASE FILE <em>#05</em></h2>
-        <div class="ph-sub">DEVOPS · AGENTS · SELF-HEALING</div>
-      </header>
-
-      <div class="case-grid">
-        <figure class="panel panel-img panel-cyan" data-img-fx="comic-cyan-mag">
-          <img src="src/images/proj-orqis.webp?v=6" alt="Robot inspecting a looping error terminal with a verified patch stamp" loading="lazy" decoding="async" width="960" height="640" />
-          <div class="img-halftone"></div>
-          <figcaption class="img-cap">
-            <span class="ic-num">EXHIBIT E</span>
-            <span class="ic-name">LOOP → PATCH</span>
-          </figcaption>
+<!-- ================= ABOUT ================= -->
+    <section class="section about" id="about" data-fig="09" data-figtext="Projects on one orbit — build, understand, test, improve.">
+      <div class="wrap about-grid">
+        <figure class="op-portrait" aria-label="Siddarth Boggarapu">
+          <img class="op-photo" src="src/images/op-operator.webp?v=3" alt="Siddarth Boggarapu" width="960" height="1200" loading="lazy" decoding="async">
+          <figcaption class="meta"><span>Siddarth</span><span>Bangalore · IST</span></figcaption>
         </figure>
+        <div class="about-copy">
+          <header class="head">
+            <span class="num">05</span>
+            <h2 data-lines>About</h2>
+            <p class="meta">Engineer · Researcher · Builder</p>
+          </header>
+          <blockquote class="quote" data-lines>I enjoy problems where the answer isn't obvious — and the results might contradict the hypothesis.</blockquote>
+          <p class="lead" data-reveal>I'm Siddarth, a Bangalore-based independent builder and researcher interested in computer science, engineering, and the behaviour of complex systems.</p>
+          <p class="lead" data-reveal>I started with physical hardware, building drones and experimenting with embedded systems. Over time, that interest expanded into simulation, machine learning, security, and software infrastructure.</p>
+          <p class="lead" data-reveal>I enjoy working on problems where the answer isn't immediately obvious, where the implementation is difficult, and where the results might contradict the original hypothesis.</p>
+          <p class="lead" data-reveal>Outside engineering, I'm into football, motorcycles, music, and taking the occasional unplanned route just to see where it goes. I don't particularly enjoy staying within one discipline — some of my most interesting work has come from taking ideas from one field and applying them somewhere completely different.</p>
 
-        <div class="panel panel-title panel-yel">
-          <span class="pt-pre">CASE FILE #05 · COFOUNDER</span>
-          <h3 class="case-name">ORQIS</h3>
-          <p class="case-pull">
-            "Catch the runaway loop. Explain it in the IDE. Open a reviewable patch. Never silent-push the default branch."
-          </p>
-          <a class="case-repo" href="https://orqis-auto-agent-dev-ops.vercel.app" target="_blank" rel="noopener noreferrer" data-cur="open product">
-            orqis · live product ↗
-          </a>
-          <p class="case-proof">cofounder · FastAPI · libcst · MCP · Redis</p>
-          <p class="case-proof">live product · human review before merge</p>
-        </div>
-
-        <div class="panel narr panel-paper">
-          <span class="narr-tag">DOSSIER · BRIEF</span>
-          <p>
-            Cofounded. Orqis watches agent and app logs, flags incidents (including runaway tool loops), explains the break in plain English over MCP, and opens a <strong>reviewable unified-diff patch or PR</strong>. Deterministic <code>libcst</code> fixes plus confidence-gated LLM assist. <strong>A human approves before merge</strong> — it never pushes the default branch on its own. That refusal-to-automerge is the product, not a footnote.
-          </p>
-          <ul class="case-bullets">
-            <li><b>Why it matters:</b> agent ops without silent writes to the default branch</li>
-            <li><b>Detect → explain:</b> runaway loops, stack traces · RCA into the IDE via MCP</li>
-            <li><b>Patch:</b> libcst remediations + gated LLM assist</li>
-            <li><b>Review:</b> PR-first · human in the loop · refuse silent push</li>
-          </ul>
-        </div>
-
-        <div class="panel evidence panel-ink">
-          <div class="ev-head">
-            <span>DASH</span><a href="https://orqis-auto-agent-dev-ops.vercel.app" target="_blank" rel="noopener noreferrer" data-cur="product"><b>ORQIS INCIDENT CONSOLE ↗</b></a>
-          </div>
-          <div class="oq-dash" id="orqisWidget" aria-live="polite">
-            <header class="oq-top">
-              <div class="oq-brand"><b>orqis</b><span>detect → explain → patch → human review</span></div>
-              <button type="button" class="oq-btn" id="oqRun" data-cur="replay">Replay incident</button>
-              <div class="oq-phase" id="oqPhase">IDLE</div>
-            </header>
-            <div class="oq-stages" id="oqStages">
-              <div class="oq-stage" data-s="detect"><span>01</span><b>DETECT</b><i>runaway tool loop</i></div>
-              <div class="oq-stage" data-s="explain"><span>02</span><b>EXPLAIN</b><i>MCP RCA</i></div>
-              <div class="oq-stage" data-s="patch"><span>03</span><b>PATCH</b><i>libcst diff</i></div>
-              <div class="oq-stage" data-s="review"><span>04</span><b>REVIEW</b><i>PR required</i></div>
-              <div class="oq-stage" data-s="refuse"><span>05</span><b>REFUSE</b><i>no silent push</i></div>
-            </div>
-            <div class="oq-log" id="oqLog"></div>
-          </div>
-          <p class="ev-note">Incident console shaped like the live product flow. Dogfood pattern, not a published accuracy score. <a href="https://github.com/VoidRaghav/Orqis-Auto-Agent-DevOps" target="_blank" rel="noopener noreferrer">source ↗</a></p>
-        </div>
-
-        <div class="sfx sfx-case sfx-cyan sfx-orqis">PATCH!</div>
-      </div>
-    </section>
-
-    <!-- ════════ TIMELINE · career strip ════════ -->
-    <section class="page timeline" id="timeline" data-page="8" data-name="TIMELINE" data-acc="yellow">
-      <div class="page-bg-halftone"></div>
-
-      <header class="page-head">
-        <div class="ph-num">PAGE / 09</div>
-        <h2 class="ph-title chromatic">THE <em>TIMELINE</em></h2>
-        <div class="ph-sub">shipped every quarter</div>
-      </header>
-
-      <div class="tl-strip">
-        <article class="panel tl-cell panel-cyan">
-          <div class="tl-head">
-            <div class="tl-num">PANEL 1</div>
-            <div class="tl-date">2025 · Q2</div>
-            <div class="tl-org">IISc · BANGALORE</div>
-            <h3 class="tl-name">Summer Intern</h3>
-          </div>
-          <p class="tl-lead">10-day summer internship on vortex rings (May 2025). Ring formation and VRS-style instability in the lab.</p>
-          <div class="tl-mid">
-            <div class="tl-mid-block">
-              <span class="tl-mid-label">WHAT I DID</span>
-              <ul class="tl-bullets">
-                <li>Lab exposure to vortex-ring formation and instability regimes</li>
-                <li>Built an OpenCV tracker for ring diameter + propagation speed</li>
-                <li>Kept building self-driven simulations outside the internship</li>
-              </ul>
-            </div>
-            <div class="tl-mid-block">
-              <span class="tl-mid-label">PUBLIC PROOF</span>
-              <ul class="tl-bullets">
-                <li><a href="https://github.com/Siddarthb07/vortex-tracker" target="_blank" rel="noopener noreferrer">vortex-tracker ↗</a></li>
-                <li><a href="https://github.com/Siddarthb07/Drone-Vortex-Ring-Simulation" target="_blank" rel="noopener noreferrer">Drone-Vortex-Ring-Simulation ↗</a></li>
-                <li><a href="https://github.com/Siddarthb07/Propeller-simulator" target="_blank" rel="noopener noreferrer">Propeller-simulator ↗</a></li>
-              </ul>
-            </div>
-          </div>
-          <div class="tl-tags">
-            <span>10 DAYS · MAY 2025</span><span>FLUIDS</span><span>SELF-DRIVEN SIMS</span>
-          </div>
-        </article>
-
-        <article class="panel tl-cell panel-yel">
-          <div class="tl-head">
-            <div class="tl-num">PANEL 2</div>
-            <div class="tl-date">2025 · Q3</div>
-            <div class="tl-org">VEGAM SOLUTIONS</div>
-            <h3 class="tl-name">Engineering Intern</h3>
-          </div>
-          <p class="tl-lead">Hardware-flavored stint on water-based air filtration: sensors, flow path, and iteration under physical constraints.</p>
-          <div class="tl-mid">
-            <div class="tl-mid-block">
-              <span class="tl-mid-label">WHAT I DID</span>
-              <ul class="tl-bullets">
-                <li>Prototype filtration hardware end-to-end</li>
-                <li>Weekly build / test / refine on real assemblies</li>
-                <li>Debugged flow + sensor behavior in the shop, not slides</li>
-              </ul>
-            </div>
-            <div class="tl-mid-block">
-              <span class="tl-mid-label">MODE</span>
-              <ul class="tl-bullets">
-                <li>Hardware-first engineering internship</li>
-                <li>Constraints from wet-lab / shop reality</li>
-                <li>No NDA on this project. Process is public to describe</li>
-              </ul>
-            </div>
-          </div>
-          <div class="tl-tags">
-            <span>HARDWARE</span><span>PROTOTYPE</span><span>BUILD / TEST / REFINE</span>
-          </div>
-        </article>
-
-        <article class="panel tl-cell panel-mag">
-          <div class="tl-head">
-            <div class="tl-num">PANEL 3</div>
-            <div class="tl-date">2026 · Q1</div>
-            <div class="tl-org">VEGAM SOLUTIONS</div>
-            <h3 class="tl-name">Engineering Intern</h3>
-          </div>
-          <p class="tl-lead">One month full-time building a text-to-SQL RAG system: natural language over structured data. Internals stay NDA-restricted.</p>
-          <div class="tl-mid">
-            <div class="tl-mid-block">
-              <span class="tl-mid-label">WHAT I DID</span>
-              <ul class="tl-bullets">
-                <li>NL → SQL retrieval path with schema awareness</li>
-                <li>Validation / refusal when the query couldn't be grounded</li>
-                <li>Rebuilt the approach clean-room on public data (evaluation pending)</li>
-              </ul>
-            </div>
-            <div class="tl-mid-block">
-              <span class="tl-mid-label">PUBLIC PROOF</span>
-              <ul class="tl-bullets">
-                <li>NDA: Vegam internals not public</li>
-                <li>Clean-room on Spider: <a href="https://github.com/Siddarthb07/text2sql-rag" target="_blank" rel="noopener noreferrer">text2sql-rag ↗</a></li>
-                <li>Schema linking · few-shot · sqlglot validation</li>
-              </ul>
-            </div>
-          </div>
-          <div class="tl-tags">
-            <span>1 MONTH FULL-TIME</span><span>TEXT-TO-SQL RAG</span><span>NDA · CLEAN-ROOM</span>
-          </div>
-        </article>
-
-        <article class="panel tl-cell panel-red live">
-          <div class="tl-head">
-            <div class="tl-num">PANEL 4 · ONGOING</div>
-            <div class="tl-date">NOW</div>
-            <div class="tl-org"><a href="https://athera.digital" target="_blank" rel="noopener noreferrer" data-cur="athera">ATHERA ↗</a></div>
-            <h3 class="tl-name">Founder</h3>
-          </div>
-          <p class="tl-lead">Running <a href="https://athera.digital" target="_blank" rel="noopener noreferrer" data-cur="athera">athera.digital</a> (SMB AI automation) and <strong>VidhiSetu</strong> (Indian-legal RAG with citation audit, closed beta, refined with informal feedback from 2 law agencies and 3 lawyers). Client names stay private.</p>
-          <div class="tl-mid">
-            <div class="tl-mid-block">
-              <span class="tl-mid-label">WHAT I SHIP</span>
-              <ul class="tl-bullets">
-                <li><strong>Athera:</strong> SMB automation, lead / outreach, client sites</li>
-                <li><strong>VidhiSetu:</strong> legal RAG · citation audit · refuse unsupported claims</li>
-                <li>Ops glue: sheets, Gmail, webhooks, live deploys</li>
-              </ul>
-            </div>
-            <div class="tl-mid-block">
-              <span class="tl-mid-label">PUBLIC SURFACE</span>
-              <ul class="tl-bullets">
-                <li>Product: <a href="https://athera.digital" target="_blank" rel="noopener noreferrer" data-cur="athera">athera.digital ↗</a></li>
-                <li>Architecture: <a href="https://github.com/Siddarthb07/VidhiSethu" target="_blank" rel="noopener noreferrer" data-cur="vidhisetu">VidhiSetu docs ↗</a></li>
-                <li>Solo founder · client names private</li>
-              </ul>
-            </div>
-          </div>
-          <div class="tl-tags">
-            <span>FOUNDER</span><span>ATHERA</span><span>VIDHISETU</span><span>6+ MONTHS</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ════════ THE OPERATOR · character profile ════════ -->
-    <section class="page operator" id="operator" data-page="9" data-name="OPERATOR" data-acc="cyan">
-      <div class="page-bg-halftone"></div>
-
-      <header class="page-head">
-        <div class="ph-num">PAGE / 10</div>
-        <h2 class="ph-title chromatic">THE <em>OPERATOR</em></h2>
-        <div class="ph-sub">file: ~/sb.dossier</div>
-      </header>
-
-      <div class="op-grid">
-        <figure class="panel panel-img op-portrait panel-mag" data-img-fx="comic-mag-yel">
-          <img src="src/images/op-operator.webp?v=3" alt="Operator portrait · Siddarth Boggarapu, SB dossier plate" loading="lazy" decoding="async" width="1280" height="853" />
-          <div class="img-halftone"></div>
-          <figcaption class="img-cap">
-            <span class="ic-num">SUBJECT</span>
-            <span class="ic-name">SB · OPERATOR</span>
-          </figcaption>
-        </figure>
-
-        <div class="panel op-bio panel-paper">
-          <span class="narr-tag">QUOTE</span>
-          <blockquote class="op-quote">
-            "I like <em>pressure tests</em>. In systems and in life."
-          </blockquote>
-          <p>
-            Builder across <strong>security correlation</strong>, <strong>grounded QA that can refuse</strong>, <strong>LLM instrumentation</strong>, <strong>paper trading research</strong>, <strong>agent ops</strong>, <strong>legal-tech RAG</strong>, and <strong>physical simulation</strong>. The through-line: measurable performance, tight feedback loops, and knowing exactly when a system should refuse to answer.
-          </p>
-          <p class="op-verified">
-            <span class="op-stamp" aria-hidden="true">OFF-KEYBOARD</span>
-            <span><strong>Goa Globe 2024 football: team 2nd place.</strong> School team 4 years; state-level CBSE tournament. Also competitive skating (past), badminton, swimming, Model UN, and two SWEA school trips (three days each). Built websites to help NGOs get online; 50+ hours of community service.</span>
-          </p>
-        </div>
-
-        <div class="panel op-stack panel-ink">
-          <div class="ev-head"><span>STACK</span><b>DAILY</b></div>
-          <ul class="op-stack-list">
-            <li><span>lang</span><b>Python · TypeScript · GLSL · C</b></li>
-            <li><span>ml</span><b>PyTorch · Hugging Face · LangChain · vLLM</b></li>
-            <li><span>web</span><b>FastAPI · Next.js · WebGL · Three.js</b></li>
-            <li><span>data</span><b>Postgres · Qdrant · Redis · DuckDB</b></li>
-            <li><span>infra</span><b>Docker · Linux · GH Actions · n8n</b></li>
-          </ul>
-        </div>
-
-        <div class="panel op-stats panel-yel">
-          <div class="ev-head"><span>STATS</span><b id="statSource">DOSSIER · FILE</b></div>
-          <div class="stat-grid" aria-live="polite">
-            <div><b id="statCases" class="stat-val">05</b><span>case files</span></div>
+          <div class="stats" aria-live="polite" data-reveal>
+            <div><b id="statCases" class="stat-val">05</b><span>featured projects</span></div>
             <div><b id="statRepos" class="stat-val">·</b><span>public repos</span></div>
             <div><b id="statIntern" class="stat-val">02</b><span>internship orgs</span></div>
             <div><b id="statInflight" class="stat-val">·</b><span>other projects</span></div>
           </div>
+          <p class="meta stat-src" id="statSource">Synced from GitHub</p>
+
+          <details class="more" data-reveal><summary>Credentials</summary><div class="more-body">
+            <dl class="facts">
+              <dt>Research</dt><dd>Independent research across machine learning, interpretability, grounded QA, and security. Manuscripts at various stages of review — nothing claimed as accepted.</dd>
+              <dt>YC</dt><dd><strong>YC Startup School India</strong> — accepted participant · not a YC batch / funded claim</dd>
+              <dt>Ventures</dt><dd><strong>Athera</strong> founder · <strong>VidhiSetu</strong> founder · <strong>Evex</strong> founder (20+ Bangalore school graduation parties · ≈ ₹5 lakh profit) · <strong>Orqis</strong> technical cofounder</dd>
+              <dt>Engineering</dt><dd>IISc vortex-ring internship · multirotor design &amp; flight · reduced-order fluid / propeller modelling · embedded systems · independently built 8-bit CPU</dd>
+            </dl>
+          </div></details>
+          <details class="more" data-reveal><summary>Beyond engineering</summary><div class="more-body">
+            <p>Football, competitive skating, badminton, swimming, Model UN, and community volunteering.</p>
+            <p><strong>Goa Globe 2024:</strong> All-India second place in football.</p>
+          </div></details>
+          <details class="more" data-reveal><summary>Stack</summary><div class="more-body">
+            <dl class="facts">
+              <dt>lang</dt><dd>Python · TypeScript · GLSL · C</dd>
+              <dt>ml</dt><dd>PyTorch · Hugging Face · LangChain · vLLM</dd>
+              <dt>web</dt><dd>FastAPI · Next.js · WebGL · Three.js</dd>
+              <dt>data</dt><dd>Postgres · Qdrant · Redis · DuckDB</dd>
+              <dt>infra</dt><dd>Docker · Linux · GH Actions · n8n</dd>
+            </dl>
+          </div></details>
+          <details class="more" data-reveal><summary>Every repo</summary><div class="more-body">
+            <p class="note">Complete public ledger · private case files marked <em>private</em> · automatically synced from GitHub.</p>
+            <div id="repoIndex" class="repo-index" aria-live="polite"><p class="ri-fallback ri-loading">Syncing index…</p></div>
+          </div></details>
         </div>
-
-
-        <div class="panel op-stamps panel-yel">
-          <div class="ev-head"><span>STAMPS</span><b>CREDENTIALS</b></div>
-          <ul class="stamp-list">
-            <li>
-              <span class="st-tag">YC</span>
-              <b>YC Startup School India</b>
-              <i>Accepted participant · not a YC batch / funded claim</i>
-            </li>
-            <li>
-              <span class="st-tag">EVEX</span>
-              <b>Founder · event company</b>
-              <i>20+ Bangalore school graduation parties · ₹5 lakh profit</i>
-            </li>
-            <li>
-              <span class="st-tag">LEGAL</span>
-              <b>VidhiSetu · founder</b>
-              <i>Indian-legal RAG · citation audit · closed beta · feedback from 2 law agencies + 3 lawyers · <a href="https://github.com/Siddarthb07/VidhiSethu" target="_blank" rel="noopener noreferrer">arch docs ↗</a></i>
-            </li>
-            <li>
-              <span class="st-tag">PAPER</span>
-              <b>CSET · SaTML submissions</b>
-              <i>Under review · not accepted · not published</i>
-            </li>
-            <li>
-              <span class="st-tag">COFOUND</span>
-              <b>Orqis · technical cofounder</b>
-              <i><a href="#case-5" data-jump="7" data-cur="orqis">backend ownership · case file #05 ↗</a></i>
-            </li>
-          </ul>
-        </div>
-
-        <div class="panel op-repos panel-ink">
-          <div class="ev-head"><span>INDEX</span><b>GITHUB · LIVE</b></div>
-          <p class="ri-intro">Complete public ledger · private case files marked <em>private</em> · synced from GitHub.</p>
-          <div id="repoIndex" class="repo-index" aria-live="polite">
-            <p class="ri-fallback ri-loading">Syncing index…</p>
-          </div>
-        </div>
-
       </div>
     </section>
 
-    <!-- ════════ SIGNAL · final action panel ════════ -->
-    <section class="page signal" id="signal" data-page="10" data-name="SIGNAL">
-      <div class="page-bg-halftone"></div>
-
-      <div class="signal-burst" aria-hidden="true">
-        <svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <radialGradient id="rg2" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#38c4e0" stop-opacity=".34"/>
-              <stop offset="55%" stop-color="#d64a72" stop-opacity=".14"/>
-              <stop offset="100%" stop-color="#0a0a2e" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <circle cx="400" cy="400" r="400" fill="url(#rg2)"/>
-          <g stroke="#38c4e0" stroke-width="3" opacity=".26">
-            <line x1="400" y1="0" x2="400" y2="800"/>
-            <line x1="0" y1="400" x2="800" y2="400"/>
-            <line x1="80" y1="80" x2="720" y2="720"/>
-            <line x1="720" y1="80" x2="80" y2="720"/>
-          </g>
-        </svg>
+<!-- ================= CONTACT ================= -->
+    <section class="contact" id="contact" data-fig="10" data-figtext="siddarthb078@gmail.com">
+      <div class="wrap contact-inner">
+        <p class="meta">06 · Contact</p>
+        <h2 class="contact-title" data-lines>Contact</h2>
+        <a class="contact-mail" href="mailto:siddarthb078@gmail.com" data-reveal>siddarthb078@gmail.com <i>↗</i></a>
+        <ul class="contact-links" data-reveal>
+          <li><a href="https://github.com/Siddarthb07" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/siddarth-boggarapu-12411339b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="assets/Siddarth_Boggarapu_Resume.pdf?v=9" target="_blank" rel="noopener noreferrer">Resume</a></li>
+        </ul>
       </div>
-
-      <div class="signal-frame">
-        <div class="sg-issue">
-          <span>END · ISSUE 001</span>
-          <i>·</i>
-          <span>PAGE 11 / 11</span>
-        </div>
-
-        <h2 class="sg-end chromatic">
-          <span class="sg-line">SEND THE</span>
-          <span class="sg-line sg-yel">SIGNAL.</span>
-        </h2>
-
-        <p class="sg-tag">systems that verify, cite, and refuse — let's build one</p>
-
-        <a class="sg-cta" href="mailto:siddarthb078@gmail.com" data-magnet data-cur="email">
-          <span class="cc-bg"></span>
-          <span class="cc-label">siddarthb078@gmail.com</span>
-          <i class="cc-arrow">↗</i>
-        </a>
-
-        <div class="sg-foot">
-          <a href="https://github.com/Siddarthb07" target="_blank" rel="noopener noreferrer" data-cur="github">GITHUB <i>↗</i></a>
-          <span class="sf-dot">·</span>
-          <a href="https://www.linkedin.com/in/siddarth-boggarapu-12411339b/" target="_blank" rel="noopener noreferrer" data-cur="linkedin">LINKEDIN <i>↗</i></a>
-          <span class="sf-dot">·</span>
-          <a href="assets/Siddarth_Boggarapu_Resume.pdf?v=9" target="_blank" rel="noopener noreferrer" data-cur="resume">RESUME <i>↓</i></a>
-          <span class="sf-dot">·</span>
-          <a href="mailto:siddarthb078@gmail.com" data-cur="email">EMAIL <i>↗</i></a>
-        </div>
-
-        <div class="sg-fin">
-          <div class="fin-band">FIN</div>
-          <div class="fin-meta">© 2026 · SB · ISSUE 001 · BUILT FROM SCRATCH · HTML / CSS / JS</div>
-        </div>
-
-        <div class="sfx sfx-signal">CALL!</div>
-      </div>
+      <footer class="wrap foot">
+        <span>© 2026 Siddarth Boggarapu</span>
+        <span>Built independently. Always experimenting.</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
     </section>
 
   </main>
 
-  <!-- =========================================================
-       SB-01 · dossier guide mascot
-       ========================================================= -->
   <div id="sb01" class="sb01" data-state="wave">
     <div class="sb01-drift" id="sb01Drift">
-    <div class="sb01-bubble" id="sb01Bubble" role="status" aria-live="polite" data-cur="next">
+    <div class="sb01-bubble" id="sb01Bubble" role="status" aria-live="polite">
       <span class="sb01-text" id="sb01Text"></span>
       <span class="sb01-more" id="sb01More" hidden>CLICK ▸ NEXT</span>
-      <button class="sb01-close" id="sb01Close" aria-label="Quiet the guide" data-cur="hush">×</button>
+      <button class="sb01-close" id="sb01Close" aria-label="Quiet the guide">×</button>
     </div>
-    <button class="sb01-hint" id="sb01Hint" hidden data-cur="talk">CLICK ME · MORE INFO</button>
-    <div class="sb01-bot" id="sb01Bot" data-cur="talk">
+    <button class="sb01-hint" id="sb01Hint" hidden>CLICK ME · MORE INFO</button>
+    <div class="sb01-bot" id="sb01Bot">
       <svg class="sb01-svg" viewBox="0 0 150 175" aria-hidden="true">
         <!-- thruster ground glow -->
         <ellipse class="s-glow" cx="70" cy="168" rx="21" ry="5" fill="#38c4e0" opacity=".16"/>
@@ -1279,7 +773,12 @@
     </div>
     </div>
   </div>
-  <script src="src/js/boot-early.js?v=sb01-3"></script>
-  <script type="module" src="src/js/main.js?v=sb01-51"></script>
+
+  <script defer src="src/vendor/gsap.min.js?v=3.15.1"></script>
+  <script defer src="src/vendor/ScrollTrigger.min.js?v=3.15.1"></script>
+  <script defer src="src/vendor/SplitText.min.js?v=3.15.1"></script>
+  <script defer src="src/vendor/lenis.min.js?v=1.3.30"></script>
+  <script type="module" src="src/js/app.js?v=14"></script>
+  <script defer src="src/js/life.js?v=2"></script>
 </body>
 </html>

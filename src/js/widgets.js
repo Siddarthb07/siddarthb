@@ -1,189 +1,11 @@
-/* =========================================================
-   SB / v7 · INTO THE OPERATOR-VERSE
-   Comic book pages with snap-scroll, reveals, interactive widgets.
-   ========================================================= */
-
+/* Live demo widgets + GitHub index. Ported unchanged from the dossier build. */
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isTouch = matchMedia('(hover: none)').matches;
 const $  = (q, r=document) => r.querySelector(q);
-const $$ = (q, r=document) => Array.from(r.querySelectorAll(q));
-const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const escapeHtml = (s) => String(s)
-  .replace(/&/g, '&amp;')
-  .replace(/</g, '&lt;')
-  .replace(/>/g, '&gt;')
-  .replace(/"/g, '&quot;')
-  .replace(/'/g, '&#39;');
-/** Allow only a tiny author-controlled tag set in theatre captions/events. */
-const safeRich = (s) => escapeHtml(s)
-  .replace(/&lt;(\/?)(b|em|strong)&gt;/gi, '<$1$2>');
-
-const PAGES = [
-  { num: '01', name: 'COVER' },
-  { num: '02', name: 'ORIGIN' },
-  { num: '03', name: 'THE LAB' },
-  { num: '04', name: 'ANIMA' },
-  { num: '05', name: 'BUMBLEBEE' },
-  { num: '06', name: 'CORVEX' },
-  { num: '07', name: 'GODFATHER' },
-  { num: '08', name: 'ORQIS' },
-  { num: '09', name: 'TIMELINE' },
-  { num: '10', name: 'OPERATOR' },
-  { num: '11', name: 'SIGNAL' }
-];
-
-/* =========================================================
-   1. CURSOR
-   ========================================================= */
-(() => {
-  if (isTouch) return;
-  document.documentElement.classList.add('js-cursor');
-  const cur = $('#cursor');
-  const lab = $('#curLabel');
-  let x = innerWidth/2, y = innerHeight/2, tx = x, ty = y, seeded = false;
-
-  addEventListener('mousemove', e => {
-    tx = e.clientX; ty = e.clientY;
-    if (!seeded){ x = tx; y = ty; seeded = true; }
-  }, { passive: true });
-
-  document.addEventListener('mouseleave', () => cur.style.opacity = '0');
-  document.addEventListener('mouseenter', () => cur.style.opacity = '1');
-
-  function tick(){
-    x = lerp(x, tx, 0.42);
-    y = lerp(y, ty, 0.42);
-    cur.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-    requestAnimationFrame(tick);
-  }
-  tick();
-
-  const wire = () => {
-    $$('a, button, [data-cur], input, textarea, select, summary, label[for]').forEach(el => {
-      if (el.dataset.curBound) return;
-      el.dataset.curBound = '1';
-      el.addEventListener('mouseenter', () => {
-        // Snap + hide custom cursor on controls so clicks hit what you aim at.
-        x = tx; y = ty;
-        cur.style.opacity = '0';
-        cur.classList.add('hover');
-        const t = el.getAttribute('data-cur');
-        if (t){ lab.textContent = t; cur.classList.add('show-label'); }
-      });
-      el.addEventListener('mouseleave', () => {
-        cur.style.opacity = '1';
-        cur.classList.remove('hover','show-label');
-      });
-    });
-  };
-  wire();
-  new MutationObserver(wire).observe(document.body, { childList: true, subtree: true });
-})();
-
-/* =========================================================
-   2. BOOT LOADER
-   ========================================================= */
-function loadAccentFonts(){
-  // Fonts ship via <link rel="stylesheet" href="src/fonts/fonts.css"> in index.html.
-}
-
-function boot(){
-  // boot-early.js usually already dismissed the loader; this is a safe fallback.
-  loadAccentFonts();
-  $('#cover')?.classList.add('in');
-  const loader = $('#loader');
-  if (!loader || loader.classList.contains('gone')) return;
-  const log = $('#bootLog');
-  const bar = $('.boot-bar i');
-  const rdy = $('#bootRdy');
-  const lines = [
-    '> printing cover...........<span class="ok">ok</span>',
-    '> mixing inks · CMYK......<span class="ok">ok</span>',
-    '> stamping halftone.......<span class="ok">ok</span>',
-    '> binding 11 pages........<span class="ok">ok</span>',
-    '> syncing GitHub index....<span class="ok">live</span>',
-    '> mounting widgets........<span class="ok">04</span>',
-    '<span class="ok">[ ready ]</span> Issue 001 · scroll to read'
-  ];
-  if (log) log.innerHTML = lines.join('\n');
-  if (bar) bar.style.right = '0%';
-  if (rdy) rdy.textContent = 'PRINTED';
-  loader.classList.add('gone');
-  setTimeout(() => loader.remove(), reduceMotion ? 0 : 280);
-}
-
-/* =========================================================
-   4. PAGE OBSERVER
-   ========================================================= */
-function startPages(){
-  const pages = $$('.page');
-  const ticks = $$('.r-tick');
-  const hudNum = $('#hudNum');
-  const hudName = $('#hudName');
-
-  let lastIdx = -1;
-  const setActive = idx => {
-    const meta = PAGES[idx];
-    if (!meta || idx === lastIdx) return;
-    ticks.forEach((t, i) => t.classList.toggle('on', i === idx));
-    if (hudNum) hudNum.textContent = meta.num;
-    if (hudName) hudName.textContent = meta.name;
-    document.documentElement.dataset.page = String(idx);
-    lastIdx = idx;
-    const id = pages[idx]?.id;
-    if (id && location.hash.slice(1) !== id){
-      history.replaceState(null, '', '#' + id);
-    }
-  };
-
-  const revealIO = new IntersectionObserver(entries => {
-    for (const e of entries){
-      if (e.isIntersecting){
-        e.target.classList.add('in');
-        const audit = $('.audit', e.target);
-        if (audit) audit.classList.add('run');
-      }
-    }
-  }, { threshold: 0.06 });
-  /* tall stacked pages on mobile never hit a high visibility ratio,
-     so a low threshold is required for panels to reveal at all */
-  pages.forEach(p => revealIO.observe(p));
-
-  const activeIO = new IntersectionObserver(entries => {
-    let best = null;
-    for (const e of entries){
-      if (e.isIntersecting){
-        if (!best || e.intersectionRatio > best.intersectionRatio) best = e;
-      }
-    }
-    if (best){
-      const idx = pages.indexOf(best.target);
-      if (idx >= 0) setActive(idx);
-    }
-  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-  /* a page is "active" when it crosses the middle band of the viewport - ratio thresholds fail on mobile where a page spans several screens */
-  pages.forEach(p => activeIO.observe(p));
-
-  $$('a[data-jump]').forEach(a => {
-    a.addEventListener('click', e => {
-      const j = +a.getAttribute('data-jump');
-      const target = pages[j];
-      if (!target) return;
-      e.preventDefault();
-      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-    });
-  });
-
-  const hash = location.hash.slice(1);
-  const hashPage = hash ? document.getElementById(hash) : null;
-  if (hashPage && pages.includes(hashPage)){
-    hashPage.scrollIntoView({ behavior: 'auto', block: 'start' });
-    setActive(pages.indexOf(hashPage));
-  } else {
-    setActive(0);
-  }
-}
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const safeRich = (s) => escapeHtml(s).replace(/&lt;(\/?)(b|em|strong)&gt;/gi, '<$1$2>');
 
 /* =========================================================
    5. GITHUB. stats + project index
@@ -202,7 +24,7 @@ async function loadGitHubData(){
     const {
       SITE, fetchAllRepos, categorizeRepos, inflightCount,
       publicRepoCount, padStat, renderRepoIndex
-    } = await import('./github.js?v=sb01-40');
+    } = await import('./github.js?v=2');
     const all = await fetchAllRepos();
     const { buckets } = categorizeRepos(all);
     const inflight = inflightCount(buckets);
@@ -213,7 +35,7 @@ async function loadGitHubData(){
     if (sourceEl) sourceEl.textContent = 'GITHUB · LIVE';
     if (coverMeta){
       coverMeta.textContent =
-        `${padStat(SITE.caseFiles)} CASE FILES (${SITE.privateCaseFiles} PRIVATE) · ${padStat(SITE.liveSims)} LIVE SIMS · ${padStat(publicCount)} OPEN REPOS`;
+        `Independent research · Engineering · Applied AI · Physical systems · ${padStat(publicCount)} open repos`;
     }
 
     renderRepoIndex(buckets, indexHost);
@@ -902,99 +724,29 @@ function initVRS(){
     $('#vdVal').textContent = v.toFixed(1);
     range.setAttribute('aria-valuenow', String(v));
     if (inst > 0.5){
-      regime.textContent = 'VORTEX RING'; regime.style.color = '#8a0f30';
-      rec.textContent = '↗ +6 m/s lat'; risk.textContent = 'HIGH'; risk.style.color = '#8a0f30';
+      regime.textContent = 'VORTEX RING'; regime.style.color = '#ff4f1a';
+      rec.textContent = '↗ +6 m/s lat'; risk.textContent = 'HIGH'; risk.style.color = '#ff4f1a';
     } else if (inst > 0.25){
-      regime.textContent = 'TRANSITION'; regime.style.color = '#8a0f30';
-      rec.textContent = '→ reduce descent'; risk.textContent = 'MOD'; risk.style.color = '#8a0f30';
+      regime.textContent = 'TRANSITION'; regime.style.color = '#ff4f1a';
+      rec.textContent = '→ reduce descent'; risk.textContent = 'MOD'; risk.style.color = '#ff4f1a';
     } else {
-      regime.textContent = 'STABLE'; regime.style.color = '#0a6675';
-      rec.textContent = '✓ within envelope'; risk.textContent = 'LOW'; risk.style.color = '#0a6675';
+      regime.textContent = 'STABLE'; regime.style.color = '#9fe0c9';
+      rec.textContent = '✓ within envelope'; risk.textContent = 'LOW'; risk.style.color = '#9fe0c9';
     }
   }
   range.addEventListener('input', () => set(+range.value));
   set(+range.value);
 }
 
-/* =========================================================
-   10. MAGNET CTA
-   ========================================================= */
-function startMagnets(){
-  if (isTouch || reduceMotion) return;
-  $$('[data-magnet]').forEach(el => {
-    function move(e){
-      const r = el.getBoundingClientRect();
-      const cx = r.left + r.width/2, cy = r.top + r.height/2;
-      const dx = e.clientX - cx, dy = e.clientY - cy;
-      if (Math.hypot(dx, dy) > 220){ el.style.transform = ''; return; }
-      el.style.transform = `translate(${dx * 0.25}px, ${dy * 0.25}px)`;
-    }
-    addEventListener('mousemove', move, { passive: true });
-    el.addEventListener('mouseleave', () => el.style.transform = '');
-  });
-}
 
-/* =========================================================
-   11. KEYS
-   ========================================================= */
-function startKeys(){
-  document.addEventListener('keydown', e => {
-    if (e.target.matches('input, textarea, select')) return;
-    const pages = $$('.page');
-    if (e.key >= '1' && e.key <= '9'){
-      const i = +e.key - 1;
-      pages[i]?.scrollIntoView({ behavior: 'smooth' });
-    }
-    if (e.key === '0') pages[10]?.scrollIntoView({ behavior: 'smooth' });
-    if (e.key === 'ArrowDown' || e.key === 'PageDown'){
-      const cur = +(document.documentElement.dataset.page || 0);
-      pages[Math.min(pages.length-1, cur+1)]?.scrollIntoView({ behavior: 'smooth' });
-      e.preventDefault();
-    }
-    if (e.key === 'ArrowUp' || e.key === 'PageUp'){
-      const cur = +(document.documentElement.dataset.page || 0);
-      pages[Math.max(0, cur-1)]?.scrollIntoView({ behavior: 'smooth' });
-      e.preventDefault();
-    }
-  });
+export function startWidgets(){
+  const run = (label, fn) => { try { fn(); } catch (err) { console.error(label + ' failed', err); } };
+  run('bumble', startBumble);
+  run('godfather', startGodfather);
+  run('probe', startProbe);
+  run('corvex', startCorvex);
+  run('orqis', startOrqis);
+  run('rpm', initRPM);
+  run('vrs', initVRS);
+  run('github', loadGitHubData);
 }
-
-/* =========================================================
-   BOOT
-   ========================================================= */
-function ready(fn){
-  if (document.readyState !== 'loading') fn();
-  else document.addEventListener('DOMContentLoaded', fn, { once: true });
-}
-
-ready(() => {
-  const run = (label, fn) => {
-    try { fn(); }
-    catch (err) { console.error(label + ' failed', err); }
-  };
-  // Paint path first. cover + nav. then mount below-the-fold widgets.
-  run('pages', startPages);
-  run('keys', startKeys);
-  boot();
-  const mountWidgets = () => {
-    run('bumble', startBumble);
-    run('godfather', startGodfather);
-    run('probe', startProbe);
-    run('corvex', startCorvex);
-    run('orqis', startOrqis);
-    run('rpm', initRPM);
-    run('vrs', initVRS);
-    run('magnets', startMagnets);
-    run('mascot', () => {
-      import('./mascot.js?v=sb01-23')
-        .then(m => m.initMascot())
-        .catch(err => console.error('mascot failed', err));
-    });
-    run('github', loadGitHubData);
-  };
-  if ('requestIdleCallback' in window){
-    requestIdleCallback(mountWidgets, { timeout: 1200 });
-  } else {
-    setTimeout(mountWidgets, 0);
-  }
-});

@@ -15,87 +15,87 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
             sits on; bubble + pointing arm flip), scale
    lines  : [{ t: text }] advanced by click or reading-time timer */
 const SCRIPT = [
-  { // 00 · COVER · wink face, waving arm
+  { // 00 · intro
     state: 'wave',
-    pos: { x: '96vw', y: '68vh', side: 'right', scale: 1.2, range: [14, 10] },
+    pos: { x: '53vw', y: '66vh', side: 'left', scale: .78, range: [14, 10] },
     lines: [
-      { t: 'Hey, SB-01. I keep this dossier.' },
-      { t: 'Eleven pages, five case files, and two live simulators on page 03. Scroll, I\u2019ll walk you through.' }
+      { t: 'Hey, I\u2019m SB-01 — Siddarth\u2019s guide on this site.' },
+      { t: 'Five projects, two live experiments, and an honest scoreboard. Scroll \u2014 I\u2019ll chime in where it matters.' }
     ]
   },
-  { // 01 · ORIGIN · round eyes, pointing at the panels
+  { // 01 · origin
     state: 'point',
-    pos: { x: '96vw', y: '10vh', side: 'right', scale: .72, range: [10, 5] },
+    pos: { x: '97vw', y: '74vh', side: 'right', scale: .8, range: [8, 5] },
     lines: [
-      { t: 'The software and simulation beats here all have public repos behind them. None of this is retroactive storytelling.' },
-      { t: 'The simulators in panel 03? You can run them yourself on the very next page. From here on I\u2019ll stay quiet. Click me anytime for the page intel.' }
+      { t: 'Every beat in this story has a public repo behind it. None of it is retroactive storytelling.' },
+      { t: 'The particles behind me? They draw every section \u2014 here, four rotors and their wakes. From here I\u2019ll stay quiet. Click me for intel.' }
     ]
   },
-  { // 02 · THE LAB · wide eyes, both arms up
+  { // 02 · lab
     state: 'excited',
-    pos: { x: '95vw', y: '6vh', side: 'right', scale: .8, range: [12, 6] },
+    pos: { x: '97vw', y: '74vh', side: 'right', scale: .85, range: [10, 6] },
     lines: [
-      { t: 'These sliders drive demo curves. The BEMT-style and vortex-ring solvers are in the linked repos.' },
-      { t: 'Try dragging the descent rate into the unstable zone. The BEMT-style model helped pick props for the same drones on page 02.' }
+      { t: 'These sliders drive demo curves. The BEMT-style and vortex-ring solvers live in the linked repos.' },
+      { t: 'Drag the descent rate into the unstable zone. Watch it flip to VORTEX RING.' }
     ]
   },
-  { // 03 · ANIMA · waveform face, magnifier raised
+  { // 03 · anima
     state: 'inspect',
-    pos: { x: '2vw', y: '60vh', side: 'left', scale: .95, range: [16, 22] },
+    pos: { x: '97vw', y: '74vh', side: 'right', scale: .85, range: [10, 8] },
     lines: [
-      { t: 'The HaluEval and TruthfulQA runs are guard smoke tests on fixtures. The repo documents how to re-run them.' },
-      { t: 'The widget is a demo. The benchmark numbers (TinyLlama 94/100 on the validity rubric) are in the report linked on the EVIDENCE header.' }
+      { t: 'The dashboard is a demo. TinyLlama council score is 94/100 in council_rollup.json — 6 of 9 models meet the ≥60 bar.' },
+      { t: 'HaluEval and TruthfulQA runs are guard smoke tests on fixtures. The repo shows how to re-run them.' }
     ]
   },
-  { // 04 · BUMBLEBEE · architecture + honest scoreboard
+  { // 04 · bumblebee
     state: 'think',
-    pos: { x: '95vw', y: '55vh', side: 'right', scale: .95, range: [16, 20] },
+    pos: { x: '97vw', y: '74vh', side: 'right', scale: .85, range: [10, 8] },
     lines: [
       { t: 'Transformer-free stack: encoder, correlator, coverage gate. Cite or refuse.' },
-      { t: 'Read the scoreboard. BM25 still slightly leads F1. OOD refuse is where CEC wins.' }
+      { t: 'Sealed pack: CEC 0.134 vs BM25 0.133 in-domain F1 — CIs overlap. OOD refuse is the clearer win.' }
     ]
   },
-  { // 05 · CORVEX · X eyes, arms crossed (gated contain)
+  { // 05 · corvex
     state: 'refuse',
-    pos: { x: '95vw', y: '58vh', side: 'right', scale: .95, range: [16, 22] },
+    pos: { x: '97vw', y: '74vh', side: 'right', scale: .85, range: [10, 8] },
     lines: [
-      { t: 'Correlate first. Live containment stays locked: dry-run isolate only until you arm it on purpose.' },
-      { t: 'The sealed held-out numbers are in the README. Synthetic packs; honest about what they do not prove.' }
+      { t: 'Correlate first. Live containment stays locked \u2014 dry-run isolate only, until someone arms it on purpose.' },
+      { t: 'Press Play attack in the run feed. Synthetic packs, and honest about what they don\u2019t prove.' }
     ]
   },
-  { // 06 · GODFATHER · multi-agent desk
+  { // 06 · godfather
     state: 'care',
-    pos: { x: '2vw', y: '55vh', side: 'left', scale: .95, range: [16, 20] },
+    pos: { x: '97vw', y: '74vh', side: 'right', scale: .85, range: [10, 8] },
     lines: [
-      { t: 'Scout, Risk, and Session work the same desk. They fuse into one paper ticket.' },
-      { t: 'Risk can only cut size or force cash. The swarm is not allowed to raise risk.' }
+      { t: 'Scout, Risk, and Session share one desk and fuse into one paper ticket.' },
+      { t: 'Risk can only cut size or force cash. The swarm is never allowed to raise risk.' }
     ]
   },
-  { // 07 · ORQIS · focus face, presenting the VERIFIED stamp (patch)
+  { // 07 · orqis
     state: 'patch',
-    pos: { x: '2vw', y: '58vh', side: 'left', scale: .95, range: [14, 18] },
+    pos: { x: '97vw', y: '74vh', side: 'right', scale: .85, range: [10, 8] },
     lines: [
-      { t: 'Case five closes the pattern: same detect-before-commit instinct, now aimed at agent ops.' },
-      { t: 'He cofounded Orqis: runaway loops get explained, patched, and held for human review. Never a silent push to main.' }
+      { t: 'Same detect-before-commit instinct, now aimed at agent ops.' },
+      { t: 'Runaway loops get explained, patched, and held for human review. Never a silent push to main.' }
     ]
   },
-  { // 08 · TIMELINE · scanning pupils, hand shading brow
+  { // 08 · path
     state: 'scan',
-    pos: { x: '50vw', y: '4vh', side: 'right', scale: .72, range: [8, 4] },
+    pos: { x: '97vw', y: '74vh', side: 'right', scale: .8, range: [8, 5] },
     lines: [
-      { t: 'The NDA panel has a public twin: a clean-room text-to-SQL rebuild on his GitHub.' }
+      { t: 'The NDA internship has a public twin: a clean-room text-to-SQL rebuild on his GitHub.' }
     ]
   },
-  { // 09 · OPERATOR · happy arcs, cheering arms
+  { // 09 · about
     state: 'cheer',
-    pos: { x: '97vw', y: '76vh', side: 'right', scale: .8, range: [10, 8] },
+    pos: { x: '97vw', y: '74vh', side: 'right', scale: .85, range: [8, 6] },
     lines: [
-      { t: 'Check the STAMPS panel: YC Startup School India, Evex, research under review, and the football credential.' }
+      { t: 'Check the credentials list: YC Startup School India, Evex, research under review \u2014 and the football podium.' }
     ]
   },
-  { // 10 · SIGNAL · eyes closed, bowing out with the VERIFIED stamp
+  { // 10 · contact
     state: 'bow',
-    pos: { x: '98vw', y: '72vh', side: 'right', scale: 1.05, range: [12, 10] },
+    pos: { x: '97vw', y: '18vh', side: 'right', scale: .9, range: [10, 8] },
     lines: [
       { t: 'File closed. Now you know the operator.' },
       { t: 'If it resonated, send the signal.' }
@@ -111,7 +111,7 @@ const advanceDelay = str => Math.max(9000, 5000 + str.length * 60);
    after that SB-01 docks in the bottom-right corner with a
    "click me" pill and only talks (and travels) when asked. */
 const NARRATE_PAGES = 2;
-const DOCK = { x: '97vw', y: '78vh', side: 'right', scale: .88, range: [5, 4] };
+const DOCK = { x: '97vw', y: '80vh', side: 'right', scale: .78, range: [4, 3] };
 
 export function initMascot(){
   const root   = document.getElementById('sb01');
